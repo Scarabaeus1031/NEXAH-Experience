@@ -37,7 +37,12 @@ not replace it with a moving branch or handwritten report data.
 ```sh
 corepack enable
 pnpm install --frozen-lockfile
-ORION_REPOSITORY_PATH=/absolute/path/to/nexah-orion pnpm verify
+ORION_REPOSITORY_PATH=/absolute/path/to/nexah-orion pnpm check
+pnpm test
+ORION_REPOSITORY_PATH=/absolute/path/to/nexah-orion pnpm build
+pnpm compose:a0 /absolute/path/to/verified-a0-export
+pnpm compose:observatory /absolute/path/to/NEXAH-Science-Lab /absolute/path/to/PUBLIC_FIELD_RELEASE_MANIFEST_V0_1.json
+pnpm check:links
 ```
 
 Verified locally on 22 July 2026:
@@ -64,10 +69,10 @@ the `www` directory. The deployment credential belongs only to the `nexahdy`
 FTP/SFTP user and is stored in the local macOS Keychain under the service name
 `NEXAH OVH SFTP`; it is never stored in this repository.
 
-After a successful `pnpm verify`, publish the current `dist/` artifact with:
+After the composed artifact passes verification, publish the approved `dist/` with:
 
 ```sh
-pnpm deploy:ovh
+NEXAH_A0_TEST_SCRIPT=/absolute/path/to/a0-public-export-tests.cjs pnpm deploy:ovh
 ```
 
 The nominal 100 MB OVH plan does not provide enough usable space for two copies

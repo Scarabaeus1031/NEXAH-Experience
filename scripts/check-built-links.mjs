@@ -1,8 +1,10 @@
 import { access, readFile, readdir } from "node:fs/promises";
-import { join, relative } from "node:path";
+import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("../dist/", import.meta.url));
+const root = process.argv[2]
+  ? resolve(process.argv[2])
+  : fileURLToPath(new URL("../dist/", import.meta.url));
 const origin = "https://nexah.de";
 
 async function collectHtml(directory) {
@@ -37,7 +39,11 @@ const htmlFiles = await collectHtml(root);
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
   const route = routeFor(file);
-  for (const match of html.matchAll(/\bhref=["']([^"']+)["']/g)) {
+  const references = [
+    ...html.matchAll(/\bhref=["']([^"']+)["']/g),
+    ...html.matchAll(/<(?:iframe|script)\b[^>]*?\ssrc\s*=\s*["']([^"']+)["']/gi),
+  ];
+  for (const match of references) {
     const href = match[1].replaceAll("&amp;", "&");
     if (/^(mailto:|tel:|javascript:|#)/i.test(href)) continue;
 

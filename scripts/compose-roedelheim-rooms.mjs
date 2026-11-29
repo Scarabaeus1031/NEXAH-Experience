@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const experienceRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const distRoot = join(experienceRoot, "dist");
+const distRoot = resolve(process.argv[4] ?? join(experienceRoot, "dist"));
 const scienceRoot = process.argv[2];
 const manifestPath = process.argv[3];
 const expectedManifestId = "NEXAH_PUBLIC_FIELD_01_GATE0_CUT_V0_1";
@@ -29,7 +29,7 @@ const supplementalDownloads = new Map([
 ]);
 
 if (!scienceRoot || !manifestPath) {
-  console.error("Usage: node scripts/compose-roedelheim-rooms.mjs /path/to/NEXAH-Science-Lab /path/to/PUBLIC_FIELD_RELEASE_MANIFEST_V0_1.json");
+  console.error("Usage: node scripts/compose-roedelheim-rooms.mjs /path/to/NEXAH-Science-Lab /path/to/PUBLIC_FIELD_RELEASE_MANIFEST_V0_1.json [dist-directory]");
   process.exit(1);
 }
 if (!existsSync(join(distRoot, "index.html"))) throw new Error("Experience dist is missing. Run npm run build first.");

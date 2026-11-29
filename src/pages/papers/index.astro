@@ -17,16 +17,43 @@ import { predictionPaper } from "@/data/prediction-paper";
     <div class="container papers-hero__grid">
       <div>
         <p class="eyebrow">NEXAH Science · Papers</p>
-        <h1><span class="lang-copy lang-copy--de">Lesbare Forschung.<br />Sichtbare Grenzen.</span><span class="lang-copy lang-copy--en">Readable research.<br />Visible boundaries.</span></h1>
+        <h1><span class="lang-copy lang-copy--de">Papers und<br />Methoden.</span><span class="lang-copy lang-copy--en">Papers and<br />methods.</span></h1>
       </div>
-      <p class="lead"><span class="lang-copy lang-copy--de">Diese Fläche hält Paper, Working Paper und Review-Kandidaten auseinander. Eine Route, ein Layout oder ein schönes Diagramm verändert weder Evidenz noch Forschungsstatus.</span><span class="lang-copy lang-copy--en">This surface keeps papers, working papers and review candidates distinct. A route, layout or beautiful diagram changes neither evidence nor research status.</span></p>
+      <p class="lead"><span class="lang-copy lang-copy--de">Die Texte zur A0-Methode und die Entwürfe für die Methodenprüfung sind hier mit den zugehörigen Instrumenten verknüpft.</span><span class="lang-copy lang-copy--en">Find the A0 methods papers and drafts open for method review, with links to the instruments they discuss.</span></p>
     </div>
   </header>
 
-  <section class="papers-list container" aria-labelledby="working-papers-title">
+  <section id="a0-papers" class="papers-list container" aria-labelledby="a0-papers-title">
     <header>
-      <p class="eyebrow">Working papers</p>
-      <h2 id="working-papers-title"><span class="lang-copy lang-copy--de">Noch offen für Prüfung.</span><span class="lang-copy lang-copy--en">Still open for review.</span></h2>
+      <p class="eyebrow">NEXAH · A0</p>
+      <h2 id="a0-papers-title"><span class="lang-copy lang-copy--de">Mathematik und Methode</span><span class="lang-copy lang-copy--en">Mathematics and methods</span></h2>
+    </header>
+    <article id="paper-c">
+      <div class="papers-list__status"><span>Paper C</span><b><span class="lang-copy lang-copy--de">Methodenentwurf · extern ungeprüft</span><span class="lang-copy lang-copy--en">Methods draft · no independent review</span></b></div>
+      <div>
+        <h3>Return without Identity</h3>
+        <p><span class="lang-copy lang-copy--de">Was kehrt beim Wechsel der Darstellung zurück? Das Paper unterscheidet die Rückkehr zu einer Adresse, die Übereinstimmung einer Ansicht und die Identität des Zustands.</span><span class="lang-copy lang-copy--en">What returns when the representation changes? The paper distinguishes a return to an address, agreement between views and identity of state.</span></p>
+        <div class="papers-links">
+          <a class="button" href="/A0_RETURN_WITHOUT_IDENTITY_PAPER.html"><span class="lang-copy lang-copy--de">Paper C lesen (EN)</span><span class="lang-copy lang-copy--en">Read Paper C</span></a>
+          <span class="lang-copy lang-copy--de"><a class="text-link" href="/A0_NEWTON_GOETHE_OBSERVER_LENS.html?lang=de#nexah-resume">Zur Observer Lens</a></span>
+          <span class="lang-copy lang-copy--en"><a class="text-link" href="/A0_NEWTON_GOETHE_OBSERVER_LENS.html?lang=en#nexah-resume">Explore the Observer Lens</a></span>
+        </div>
+      </div>
+    </article>
+    <article id="paper-e">
+      <div class="papers-list__status"><span>White Paper E</span><b><span class="lang-copy lang-copy--de">Dokumentation der Arbeitsmethode</span><span class="lang-copy lang-copy--en">Working method documentation</span></b></div>
+      <div>
+        <h3>The NEXAH Family Method</h3>
+        <p><span class="lang-copy lang-copy--de">Wie NEXAH verwandte Fälle zusammenführt, ihre Quellen festhält und dokumentiert, wie weit ein Vergleich trägt.</span><span class="lang-copy lang-copy--en">How NEXAH groups related cases, records their sources and documents what a comparison can support.</span></p>
+        <a class="button" href="/A0_NEXAH_FAMILY_METHOD_WHITE_PAPER.html"><span class="lang-copy lang-copy--de">White Paper lesen</span><span class="lang-copy lang-copy--en">Read the white paper (mainly in German)</span></a>
+      </div>
+    </article>
+  </section>
+
+  <section id="working-papers" class="papers-list container" aria-labelledby="working-papers-title">
+    <header>
+      <p class="eyebrow"><span class="lang-copy lang-copy--de">Methodenprüfung</span><span class="lang-copy lang-copy--en">Method review</span></p>
+      <h2 id="working-papers-title">Working Papers</h2>
     </header>
     <article>
       <div class="papers-list__status"><span>{predictionPaper.documentClass}</span><b>{predictionPaper.predictionStatus}</b></div>
@@ -40,13 +67,21 @@ import { predictionPaper } from "@/data/prediction-paper";
     </article>
   </section>
 
-  <aside class="papers-boundary container">
-    <strong>PUBLICATION BOUNDARY</strong>
-    <p><span class="lang-copy lang-copy--de">Dieser Eintrag ist ein lokaler Veröffentlichungskandidat. Der Paper-Entwurf ist nicht gelockt, nicht als Study zugelassen und nicht zur Ausführung oder externen Publikation freigegeben.</span><span class="lang-copy lang-copy--en">This entry is a local publication candidate. The paper draft is not locked, not admitted as a Study and not authorized for execution or external publication.</span></p>
+  <aside class="papers-boundary container" aria-label="Prediction Protocol 01">
+    <strong><span class="lang-copy lang-copy--de">Status des Prediction Protocol 01</span><span class="lang-copy lang-copy--en">Prediction Protocol 01 status</span></strong>
+    <p><span class="lang-copy lang-copy--de">Die Webfassung dient der Methodenprüfung. Die Vorhersage bleibt offen und inaktiv. Für die Aufnahme als Studie und die Durchführung gelten eigene Freigaben.</span><span class="lang-copy lang-copy--en">The web version supports method review. The prediction remains unlocked and inactive. Study admission and execution require separate approval.</span></p>
   </aside>
 </BaseLayout>
 
 <style>
+  .papers-list + .papers-list{padding-top:0}
+  .papers-list article + article{border-top:0}
+  .papers-links{display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
+  .papers-list__status b .lang-copy{font:inherit;color:inherit}
+  @media(max-width:480px){
+    :global(.science-public-top){gap:.45rem}
+    :global(.science-public-brand span){display:none}
+  }
   .papers-breadcrumb{display:flex;gap:.65rem;align-items:center;margin-bottom:clamp(4rem,8vw,8rem);font:700 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#7f9ca4}.papers-breadcrumb a{color:#efbd3d}
   .papers-hero{padding:clamp(6rem,11vw,10rem) 0;background:#071b24;color:#f3f1e9}.papers-hero__grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,7vw,7rem);align-items:end}.papers-hero h1{font-size:clamp(3.6rem,8vw,7.8rem);line-height:.88;letter-spacing:-.06em;margin:1rem 0}.papers-hero .lead{color:#bdcdd0;max-width:38rem}.eyebrow{color:#e9b632;text-transform:uppercase;letter-spacing:.13em;font-size:.72rem;font-weight:800}.papers-list{padding-block:clamp(5rem,9vw,8rem)}.papers-list>header{display:grid;grid-template-columns:.45fr 1.55fr;gap:2rem;margin-bottom:3rem}.papers-list h2{font-size:clamp(2.5rem,5vw,4.6rem);margin:0}.papers-list article{display:grid;grid-template-columns:.42fr 1.58fr;border-top:1px solid #18323c;border-bottom:1px solid #18323c}.papers-list article>div{padding:clamp(1.4rem,4vw,3rem)}.papers-list__status{display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid #18323c;background:#0b2029;color:#e9f0ef}.papers-list__status span{font:700 .72rem/1.5 var(--mono);color:#efbd3d}.papers-list__status b{font-size:1rem}.papers-list h3{font-size:clamp(2.2rem,4.5vw,4.3rem);line-height:.92;margin:1rem 0}.papers-list h3 em{font-weight:400;color:#47636b}.papers-list p{max-width:50rem}.papers-boundary{display:grid;grid-template-columns:.42fr 1.58fr;gap:2rem;padding-bottom:5rem}.papers-boundary strong{font:800 .72rem/1.4 var(--mono);color:#a56f00}.papers-boundary p{margin:0;max-width:52rem;color:#59666a}@media(max-width:760px){.papers-hero__grid,.papers-list>header,.papers-list article,.papers-boundary{grid-template-columns:1fr}.papers-list__status{min-height:10rem;border-right:0;border-bottom:1px solid #18323c}}
 </style>

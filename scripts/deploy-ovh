@@ -36,6 +36,7 @@ fi
 
 print "Verifying the exact A0 public projection inside the composed artifact…"
 node "${NEXAH_A0_TEST_SCRIPT}" "${DIST_DIR}"
+node "${SCRIPT_DIR}/check-built-links.mjs" "${DIST_DIR}"
 
 artifact_size_kb="$(du -sk "${DIST_DIR}" | awk '{print $1}')"
 artifact_files="$(find "${DIST_DIR}" -type f | wc -l | tr -d ' ')"
