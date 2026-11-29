@@ -50,4 +50,8 @@ const instrumentSource = import.meta.env.DEV
   .room-frame{display:flex;min-height:0;flex:1;flex-direction:column}
   .room-frame iframe{display:block;width:100%;min-height:0;flex:1;border:0;background:#fff}
   @media(max-width:760px){.room-header{grid-template-columns:1fr auto}.room-header>a{grid-column:1}.room-header>div{grid-column:1/-1;grid-row:2}.room-header details{grid-column:2;grid-row:1}.room-frame iframe{min-height:72svh}}
+  @media (max-width: 480px) {
+    :global(.science-public-top) { gap: .45rem; }
+    :global(.science-public-brand span) { display: none; }
+  }
 </style>
