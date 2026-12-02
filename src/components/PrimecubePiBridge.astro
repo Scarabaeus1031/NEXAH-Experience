@@ -1,0 +1,136 @@
+---
+const deckSize = 121;
+const start = 113;
+const stations = [start, start + deckSize, start + 2 * deckSize].map((address) => {
+  const deck = Math.floor((address - 1) / deckSize);
+  return {address, phase: (address - 1) % deckSize, deck, lift: 360 * deck};
+});
+const first = stations[0];
+---
+
+<section class="pi-bridge section--line" id="primecube-pi-bruecke" aria-labelledby="primecube-pi-title" data-pi-bridge>
+  <div class="container">
+    <header class="pi-bridge__head">
+      <div>
+        <p class="eyebrow">Primecube · MOD 121</p>
+        <h2 id="primecube-pi-title"><span class="lang-copy lang-copy--de">π‑Brücke</span><span class="lang-copy lang-copy--en">π Bridge</span></h2>
+        <p><span class="lang-copy lang-copy--de">Bei jedem Schritt steigt die Adresse um 121. Auf dem Rad bleibt die Phase gleich, im Lift kommt eine volle Windung hinzu.</span><span class="lang-copy lang-copy--en">Each step adds 121 to the address. The phase stays fixed on the wheel while the lift gains one full turn.</span></p>
+      </div>
+      <a class="text-link" href="/#primecube"><span class="lang-copy lang-copy--de">Primecube ansehen</span><span class="lang-copy lang-copy--en">Explore the Primecube</span></a>
+    </header>
+
+    <div class="pi-bridge__instrument">
+      <div class="pi-bridge__controls" role="group" aria-labelledby="primecube-pi-choices">
+        <span class="pi-bridge__label" id="primecube-pi-choices"><span class="lang-copy lang-copy--de">Adresse wählen</span><span class="lang-copy lang-copy--en">Choose an address</span></span>
+        <div class="pi-bridge__stations">
+          {stations.map(({address, phase, deck, lift}) => (
+            <button type="button" data-pi-address={address} data-phase={phase} data-deck={deck} data-lift={lift} aria-pressed={address === start ? "true" : "false"}>
+              <strong>{address}</strong><span>Deck {deck}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="pi-bridge__views" aria-hidden="true">
+        <div class="pi-bridge__wheel">
+          <div class="pi-bridge__label"><span class="lang-copy lang-copy--de">Phasenrad</span><span class="lang-copy lang-copy--en">Phase wheel</span></div>
+          <div class="pi-bridge__dial" style={`--phase-angle:${first.phase * 360 / deckSize}deg`}>
+            <span class="pi-bridge__dial-zero">0</span>
+            <span class="pi-bridge__needle"></span>
+            <strong>{first.phase}</strong>
+          </div>
+        </div>
+        <div class="pi-bridge__axis">
+          <div class="pi-bridge__label">Lift</div>
+          <ol class="pi-bridge__levels" reversed>
+            {[...stations].reverse().map(({address, deck, lift}) => (
+              <li data-pi-level={address} class:list={{"is-active": address === start}}>
+                <span>Deck {deck}</span><strong>{lift}°</strong>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      <div class="pi-bridge__footer">
+        <dl aria-live="polite" aria-atomic="true">
+          <div><dt>Phase</dt><dd data-pi-out="phase">{first.phase}</dd></div>
+          <div><dt>Deck</dt><dd data-pi-out="deck">{first.deck}</dd></div>
+          <div><dt>Lift</dt><dd data-pi-out="lift">{first.lift}°</dd></div>
+        </dl>
+        <button class="pi-bridge__reset" type="button" data-pi-reset><span class="lang-copy lang-copy--de">↶ Zurück zu 113</span><span class="lang-copy lang-copy--en">↶ Return to 113</span></button>
+      </div>
+    </div>
+    <details class="pi-bridge__proof">
+      <summary><span class="lang-copy lang-copy--de">Beweis für den Phasenschluss</span><span class="lang-copy lang-copy--en">Proof of phase closure</span></summary>
+      <div class="pi-bridge__proof-body">
+        <p><span class="lang-copy lang-copy--de">Die Phase einer Adresse <var>n</var> ist ihr Rest <code>(n − 1) mod 121</code>. Zwei Adressen haben genau dann dieselbe Phase, wenn ihre Differenz ein Vielfaches von 121 ist.</span><span class="lang-copy lang-copy--en">The phase of an address <var>n</var> is the remainder <code>(n − 1) mod 121</code>. Two addresses have the same phase exactly when their difference is a multiple of 121.</span></p>
+        <p><code>113 − 1 = 112</code><br /><code>234 − 113 = 355 − 234 = 121</code></p>
+        <p><span class="lang-copy lang-copy--de">Damit bleibt Phase 112 auf Deck 0, 1 und 2 erhalten. Der Bruch <code>355/113</code> nähert π an. Der Phasenschluss im deklarierten Raster ist exakt.</span><span class="lang-copy lang-copy--en">Phase 112 is therefore preserved on decks 0, 1 and 2. The fraction <code>355/113</code> approximates π. Phase closure is exact in the declared grid.</span></p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<script>
+  for (const bridge of document.querySelectorAll<HTMLElement>("[data-pi-bridge]")) {
+    const stations = [...bridge.querySelectorAll<HTMLButtonElement>("[data-pi-address]")];
+    const levels = [...bridge.querySelectorAll<HTMLElement>("[data-pi-level]")];
+    const phase = bridge.querySelector<HTMLElement>('[data-pi-out="phase"]')!;
+    const deck = bridge.querySelector<HTMLElement>('[data-pi-out="deck"]')!;
+    const lift = bridge.querySelector<HTMLElement>('[data-pi-out="lift"]')!;
+
+    function select(station: HTMLButtonElement) {
+      for (const button of stations) button.setAttribute("aria-pressed", String(button === station));
+      for (const level of levels) level.classList.toggle("is-active", level.dataset.piLevel === station.dataset.piAddress);
+      phase.textContent = station.dataset.phase!;
+      deck.textContent = station.dataset.deck!;
+      lift.textContent = `${station.dataset.lift}°`;
+    }
+
+    for (const station of stations) station.addEventListener("click", () => select(station));
+    bridge.querySelector("[data-pi-reset]")?.addEventListener("click", () => select(stations[0]));
+  }
+</script>
+
+<style>
+  .pi-bridge { --pi-mono: ui-monospace, SFMono-Regular, Menlo, monospace; padding-block: clamp(3rem, 6vw, 5.5rem); scroll-margin-top: 6rem; }
+  .pi-bridge__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .75rem 2rem; margin-bottom: 1.5rem; }
+  .pi-bridge__head h2 { margin: .35rem 0 .7rem; font-size: var(--step-3); }
+  .pi-bridge__head p { margin: 0; max-width: 46rem; }
+  .pi-bridge__head p:not(.eyebrow) { color: var(--ink-soft); }
+  .pi-bridge__head .eyebrow { color: #80621f; }
+  .pi-bridge__instrument { background: var(--night); color: #edf4f2; border: 1px solid var(--night-line); }
+  .pi-bridge__controls, .pi-bridge__footer { padding: clamp(.85rem, 2.4vw, 1.6rem); }
+  .pi-bridge__label { color: #afc8cf; font: 700 .69rem/1.3 var(--pi-mono); letter-spacing: .1em; text-transform: uppercase; }
+  .pi-bridge__stations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; margin-top: .55rem; }
+  .pi-bridge__stations button { display: grid; gap: .15rem; min-height: 3.75rem; padding: .5rem; border: 1px solid #47606b; background: var(--night-2); color: #edf4f2; font-family: var(--pi-mono); text-align: left; cursor: pointer; }
+  .pi-bridge__stations strong { font-size: clamp(1.05rem, 3vw, 1.55rem); line-height: 1.05; }
+  .pi-bridge__stations span { color: #bdd0d6; font-size: .73rem; }
+  .pi-bridge__stations button[aria-pressed="true"] { border-color: var(--gold-soft); box-shadow: inset 0 -3px var(--gold); }
+  .pi-bridge__stations button[aria-pressed="true"] strong { color: var(--gold-soft); }
+  .pi-bridge__stations button:hover, .pi-bridge__reset:hover { border-color: var(--cyan); }
+  .pi-bridge__instrument button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+  .pi-bridge__views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block: 1px solid var(--night-line); }
+  .pi-bridge__wheel, .pi-bridge__axis { display: grid; justify-items: center; gap: .8rem; min-width: 0; padding: clamp(.75rem, 2.5vw, 1.6rem); background: radial-gradient(ellipse at center, #102b3a, var(--night) 76%); }
+  .pi-bridge__axis { border-left: 1px solid var(--night-line); }
+  .pi-bridge__dial { position: relative; display: grid; width: min(100%, 10rem); aspect-ratio: 1; place-items: center; border: 1px solid #65909e; border-radius: 50%; background: linear-gradient(90deg, transparent 49.5%, #436371 50%, transparent 50.5%), linear-gradient(transparent 49.5%, #436371 50%, transparent 50.5%), var(--night-2); }
+  .pi-bridge__dial strong { z-index: 1; padding: .25em .35em; border-radius: 100%; background: var(--night-2); color: var(--gold-soft); font: 700 clamp(1.25rem, 4vw, 2rem)/1 var(--pi-mono); }
+  .pi-bridge__dial-zero { position: absolute; top: .15rem; left: 50%; transform: translateX(-50%); color: #d3e2e4; font: 700 .69rem var(--pi-mono); }
+  .pi-bridge__needle { position: absolute; bottom: 50%; left: calc(50% - 1px); width: 2px; height: 45%; background: var(--gold-soft); transform: rotate(var(--phase-angle)); transform-origin: bottom center; }
+  .pi-bridge__needle::before { position: absolute; top: 0; left: 50%; width: .42rem; height: .42rem; border-radius: 50%; background: var(--gold-soft); transform: translate(-50%, -40%); content: ""; }
+  .pi-bridge__levels { display: grid; width: min(100%, 11rem); min-height: 100%; margin: 0; padding: 0; border-left: 1px solid #65909e; list-style: none; }
+  .pi-bridge__levels li { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .35rem; padding: .35rem clamp(.35rem, 2vw, .9rem); color: #b7cbd0; font: 700 clamp(.65rem, 2.6vw, .86rem)/1.2 var(--pi-mono); }
+  .pi-bridge__levels li::before { position: absolute; left: 0; width: .45rem; height: .45rem; border: 1px solid #84a1ae; border-radius: 50%; background: var(--night); transform: translateX(-50%); content: ""; }
+  .pi-bridge__levels .is-active { background: #193444; color: var(--gold-soft); }
+  .pi-bridge__levels .is-active::before { border-color: var(--gold-soft); background: var(--gold-soft); }
+  .pi-bridge__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem 1rem; }
+  .pi-bridge__footer dl { display: grid; flex: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem 1rem; min-width: min(100%, 17rem); margin: 0; }
+  .pi-bridge__footer dt { color: #afc8cf; font-size: .78rem; }
+  .pi-bridge__footer dd { margin: 0; font: 700 clamp(1.02rem, 3.4vw, 1.35rem) var(--pi-mono); }
+  .pi-bridge__reset { min-height: 44px; padding: .5rem .85rem; border: 1px solid #6b8189; background: var(--night); color: #edf4f2; cursor: pointer; }
+  .pi-bridge__proof { padding-inline: clamp(.85rem, 2.4vw, 1.6rem); border: 1px solid var(--rule); border-top: 0; background: var(--surface-solid); }
+  .pi-bridge__proof summary { padding-block: 1rem; cursor: pointer; font-weight: 650; }
+  .pi-bridge__proof-body { max-width: 58ch; padding-bottom: .65rem; }
+  .pi-bridge__proof-body p { margin-top: 0; }
+</style>
