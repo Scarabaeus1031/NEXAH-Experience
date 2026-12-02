@@ -976,7 +976,6 @@ test("the bilingual research entrance remains mounted and its four routes are tr
 
   for (const destination of [
     "/A0_SCIENTIFIC_POSITION_REPORT.html#currentness-20261019",
-    "/A0_SCIENCE.html#contributions",
     "/A0_MATHEMATICAL_JOINTS.html#register-cut-aperture",
     "/NEXAH_C_CONNECT.html#scientific-review",
   ]) {
@@ -984,6 +983,12 @@ test("the bilingual research entrance remains mounted and its four routes are tr
     assert.match(page, new RegExp(escaped));
     assert.match(header, new RegExp(escaped));
   }
+
+  const highlights = await read("src/components/ResearchHighlights.astro");
+  assert.match(page, /href: "#forschungsbeitraege"/);
+  assert.match(highlights, /id="forschungsbeitraege"/);
+  assert.match(highlights, /href="\/papers\/"/);
+  assert.match(header, /\/A0_SCIENCE\.html#contributions/);
 
   assert.doesNotMatch(composer, /cp .*A0_SCIENCE\.html.*forschen\/index\.html/);
   assert.doesNotMatch(reachability, /path === "A0_SCIENCE\.html"/);

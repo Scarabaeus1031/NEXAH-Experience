@@ -46,7 +46,7 @@ test("connects the paper section and instrument in both directions", () => {
 
 test("routes the research entrances through canonical A0 science and keeps review gates distinct", () => {
   assert.match(research, /href: "\/A0_SCIENTIFIC_POSITION_REPORT\.html#currentness-20261019"/);
-  assert.match(research, /href: "\/A0_SCIENCE\.html#contributions"/);
+  assert.match(research, /href: "#forschungsbeitraege"/);
   assert.match(research, /href: "\/A0_MATHEMATICAL_JOINTS\.html#register-cut-aperture"/);
   assert.match(research, /href: "\/NEXAH_C_CONNECT\.html#scientific-review"/);
   assert.match(research, /PUBLIC_REVIEW · REVIEWER_PENDING/);
