@@ -67,6 +67,44 @@ const researchRoutes = [
     </div>
   </section>
 
+  <div class="container">
+    <details id="nexah-science-ueberblick" class="research-overview">
+      <summary>
+        <span class="lang-copy lang-copy--de">NEXAH Science im Überblick</span>
+        <span class="lang-copy lang-copy--en">NEXAH Science at a glance</span>
+        <span class="research-overview__toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="research-overview__body">
+        <p>
+          <span class="lang-copy lang-copy--de">NEXAH ist ein menschenzentriertes Forschungs- und Gestaltungsprogramm für Orientierung. NEXAH Science untersucht, was beim Wechsel einer Darstellung erhalten bleibt und welche Information für den Rückweg zur Quelle oder zum ursprünglichen Zustand fehlt.</span>
+          <span class="lang-copy lang-copy--en">NEXAH is a human-centred research and design programme for orientation. NEXAH Science investigates what is preserved when a representation changes and what information is needed to recover the source or original state.</span>
+        </p>
+        <ul>
+          <li>
+            <a href="#primecube-pi-bruecke"><span class="lang-copy lang-copy--de">π‑Brücke</span><span class="lang-copy lang-copy--en">π Bridge</span></a>
+            <span class="lang-copy lang-copy--de">zeigt den exakten Phasenschluss im 121er‑Raster bei wechselnder Adresse. 355/113 ist eine Näherung für π.</span>
+            <span class="lang-copy lang-copy--en">shows exact phase closure on the 121-step grid as the address changes. 355/113 approximates π.</span>
+          </li>
+          <li>
+            <a href="/scc-003-r1/">SCC‑003 · Paper A</a>
+            <span class="lang-copy lang-copy--de">stellt einen konkreten Pascal‑Graphen zur unabhängigen mathematischen Prüfung.</span>
+            <span class="lang-copy lang-copy--en">presents a specific Pascal graph for independent mathematical review.</span>
+          </li>
+          <li>
+            <a href="/A0_RETURN_WITHOUT_IDENTITY_PAPER.html#cases">Paper C</a>
+            <span class="lang-copy lang-copy--de">zeigt, warum 56 Endklassen die 100 Entstehungswege allein nicht bestimmen.</span>
+            <span class="lang-copy lang-copy--en">shows why 56 terminal classes alone cannot identify the 100 construction histories.</span>
+          </li>
+          <li>
+            <a href="/papers/#paper-e">Paper E</a>
+            <span class="lang-copy lang-copy--de">beschreibt die gemeinsame Prüfpraxis für Quelle, Ausschnitt, Vergleich und Rückweg.</span>
+            <span class="lang-copy lang-copy--en">describes the shared method for tracking source, selection, comparison and recovery.</span>
+          </li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
   <ResearchHighlights />
   <PrimecubePiBridge />
 
@@ -198,6 +236,31 @@ const researchRoutes = [
   .research-entry aside { padding: 1.5rem 0 1.5rem 1.5rem; border-left: 1px solid #f1bd3d; }
   .research-entry aside strong { color: #f1bd3d; font: 800 .68rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
   .research-entry aside p { color: #b8c9cd; }
+  .research-overview {
+    margin-block-start: var(--space-4);
+    border-block: 1px solid var(--rule);
+    scroll-margin-top: 6rem;
+  }
+  .research-overview summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 650;
+  }
+  .research-overview summary::-webkit-details-marker { display: none; }
+  .research-overview summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .research-overview__toggle { flex: none; font-size: 1.25rem; line-height: 1; }
+  .research-overview__toggle::before { content: "+"; }
+  .research-overview[open] .research-overview__toggle::before { content: "−"; }
+  .research-overview__body { max-width: 48rem; padding-block-end: 1rem; }
+  .research-overview__body p { margin-block: 0 .75rem; }
+  .research-overview__body ul { margin-block: 0; padding-inline-start: 1.2rem; }
+  .research-overview__body li + li { margin-block-start: .45rem; }
+  .research-overview__body a { font-weight: 650; text-underline-offset: .15em; }
   .research-foundation { padding-block: var(--space-7); background: #eef0ea; }
   .research-foundation__head { display: grid; grid-template-columns: .45fr 1.55fr; gap: var(--space-5); margin-bottom: var(--space-5); }
   .research-foundation__head h2 { margin: 0; font-size: var(--step-3); }
