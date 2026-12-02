@@ -987,7 +987,8 @@ test("the bilingual research entrance remains mounted and its four routes are tr
   const highlights = await read("src/components/ResearchHighlights.astro");
   assert.match(page, /href: "#forschungsbeitraege"/);
   assert.match(highlights, /id="forschungsbeitraege"/);
-  assert.match(highlights, /href="\/papers\/"/);
+  assert.match(highlights, /href="\/papers\/\?lang=de"/);
+  assert.match(highlights, /href="\/papers\/\?lang=en"/);
   assert.match(header, /\/A0_SCIENCE\.html#contributions/);
 
   assert.doesNotMatch(composer, /cp .*A0_SCIENCE\.html.*forschen\/index\.html/);
