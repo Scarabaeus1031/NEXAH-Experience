@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PrimecubePiBridge from "@/components/PrimecubePiBridge.astro";
+import ResearchHighlights from "@/components/ResearchHighlights.astro";
 import { predictionPaper } from "@/data/prediction-paper";
 import { nexahIdentity } from "@/data/nexah-identity";
 import { aboutCopyDe } from "@/data/about-copy.de";
@@ -66,6 +67,7 @@ const researchRoutes = [
     </div>
   </section>
 
+  <ResearchHighlights />
   <PrimecubePiBridge />
 
   <section class="research-foundation section--line" aria-labelledby="research-foundation-title">

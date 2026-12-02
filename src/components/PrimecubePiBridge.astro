@@ -1,11 +1,15 @@
 ---
-const deckSize = 121;
+const edge = 11;
+const deckSize = edge ** 2;
 const start = 113;
 const stations = [start, start + deckSize, start + 2 * deckSize].map((address) => {
   const deck = Math.floor((address - 1) / deckSize);
   return {address, phase: (address - 1) % deckSize, deck, lift: 360 * deck};
 });
 const first = stations[0];
+const x = first.phase % edge;
+const y = Math.floor(first.phase / edge);
+const fieldStyle = `--field-x:${(x + .5) / edge * 100}%;--field-y:${(y + .5) / edge * 100}%;--cell:${100 / edge}%`;
 ---
 
 <section class="pi-bridge section--line" id="primecube-pi-bruecke" aria-labelledby="primecube-pi-title" data-pi-bridge>
@@ -31,8 +35,8 @@ const first = stations[0];
         </div>
       </div>
 
-      <div class="pi-bridge__views" aria-hidden="true">
-        <div class="pi-bridge__wheel">
+      <div class="pi-bridge__views">
+        <div class="pi-bridge__wheel" aria-hidden="true">
           <div class="pi-bridge__label"><span class="lang-copy lang-copy--de">Phasenrad</span><span class="lang-copy lang-copy--en">Phase wheel</span></div>
           <div class="pi-bridge__dial" style={`--phase-angle:${first.phase * 360 / deckSize}deg`}>
             <span class="pi-bridge__dial-zero">0</span>
@@ -40,16 +44,24 @@ const first = stations[0];
             <strong>{first.phase}</strong>
           </div>
         </div>
-        <div class="pi-bridge__axis">
-          <div class="pi-bridge__label">Lift</div>
-          <ol class="pi-bridge__levels" reversed>
-            {[...stations].reverse().map(({address, deck, lift}) => (
-              <li data-pi-level={address} class:list={{"is-active": address === start}}>
-                <span>Deck {deck}</span><strong>{lift}°</strong>
-              </li>
+        <figure class="pi-bridge__decks" data-pi-perspective="stack">
+          <div class="pi-bridge__label" id="primecube-pi-perspective-label"><span class="lang-copy lang-copy--de">Primecube‑Decks</span><span class="lang-copy lang-copy--en">Primecube decks</span></div>
+          <div class="pi-bridge__stack" style={fieldStyle} aria-hidden="true">
+            {stations.map(({address, deck}) => (
+              <div data-pi-level={address} class:list={["pi-bridge__plane", {"is-active": address === start}]} style={`--deck:${deck}`}>
+                <span class="pi-bridge__field"></span>
+              </div>
             ))}
-          </ol>
-        </div>
+          </div>
+          <div class="pi-bridge__perspectives" role="group" aria-labelledby="primecube-pi-perspective-label">
+            <button type="button" data-pi-view="stack" aria-pressed="true"><span class="lang-copy lang-copy--de">Schrägansicht</span><span class="lang-copy lang-copy--en">Angled view</span></button>
+            <button type="button" data-pi-view="top" aria-pressed="false"><span class="lang-copy lang-copy--de">Draufsicht</span><span class="lang-copy lang-copy--en">Top view</span></button>
+          </div>
+          <figcaption>
+            <span class="pi-bridge__stack-copy"><span class="lang-copy lang-copy--de">Drei Decks, jeweils Feld ({x}, {y}).</span><span class="lang-copy lang-copy--en">Three decks, cell ({x}, {y}) on each.</span></span>
+            <span class="pi-bridge__top-copy"><span class="lang-copy lang-copy--de">Von oben fallen die drei Markierungen auf Feld ({x}, {y}) zusammen.</span><span class="lang-copy lang-copy--en">From above, the three markers coincide at cell ({x}, {y}).</span></span>
+          </figcaption>
+        </figure>
       </div>
 
       <div class="pi-bridge__footer">
@@ -79,6 +91,8 @@ const first = stations[0];
     const phase = bridge.querySelector<HTMLElement>('[data-pi-out="phase"]')!;
     const deck = bridge.querySelector<HTMLElement>('[data-pi-out="deck"]')!;
     const lift = bridge.querySelector<HTMLElement>('[data-pi-out="lift"]')!;
+    const deckView = bridge.querySelector<HTMLElement>("[data-pi-perspective]")!;
+    const viewButtons = [...deckView.querySelectorAll<HTMLButtonElement>("[data-pi-view]")];
 
     function select(station: HTMLButtonElement) {
       for (const button of stations) button.setAttribute("aria-pressed", String(button === station));
@@ -90,6 +104,12 @@ const first = stations[0];
 
     for (const station of stations) station.addEventListener("click", () => select(station));
     bridge.querySelector("[data-pi-reset]")?.addEventListener("click", () => select(stations[0]));
+    for (const button of viewButtons) {
+      button.addEventListener("click", () => {
+        deckView.dataset.piPerspective = button.dataset.piView;
+        for (const choice of viewButtons) choice.setAttribute("aria-pressed", String(choice === button));
+      });
+    }
   }
 </script>
 
@@ -112,18 +132,31 @@ const first = stations[0];
   .pi-bridge__stations button:hover, .pi-bridge__reset:hover { border-color: var(--cyan); }
   .pi-bridge__instrument button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
   .pi-bridge__views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block: 1px solid var(--night-line); }
-  .pi-bridge__wheel, .pi-bridge__axis { display: grid; justify-items: center; gap: .8rem; min-width: 0; padding: clamp(.75rem, 2.5vw, 1.6rem); background: radial-gradient(ellipse at center, #102b3a, var(--night) 76%); }
-  .pi-bridge__axis { border-left: 1px solid var(--night-line); }
+  .pi-bridge__wheel, .pi-bridge__decks { display: grid; align-content: center; justify-items: center; gap: .75rem; min-width: 0; padding: clamp(.75rem, 2.5vw, 1.6rem); background: radial-gradient(ellipse at center, #102b3a, var(--night) 76%); }
+  .pi-bridge__decks { margin: 0; border-left: 1px solid var(--night-line); }
   .pi-bridge__dial { position: relative; display: grid; width: min(100%, 10rem); aspect-ratio: 1; place-items: center; border: 1px solid #65909e; border-radius: 50%; background: linear-gradient(90deg, transparent 49.5%, #436371 50%, transparent 50.5%), linear-gradient(transparent 49.5%, #436371 50%, transparent 50.5%), var(--night-2); }
   .pi-bridge__dial strong { z-index: 1; padding: .25em .35em; border-radius: 100%; background: var(--night-2); color: var(--gold-soft); font: 700 clamp(1.25rem, 4vw, 2rem)/1 var(--pi-mono); }
   .pi-bridge__dial-zero { position: absolute; top: .15rem; left: 50%; transform: translateX(-50%); color: #d3e2e4; font: 700 .69rem var(--pi-mono); }
   .pi-bridge__needle { position: absolute; bottom: 50%; left: calc(50% - 1px); width: 2px; height: 45%; background: var(--gold-soft); transform: rotate(var(--phase-angle)); transform-origin: bottom center; }
   .pi-bridge__needle::before { position: absolute; top: 0; left: 50%; width: .42rem; height: .42rem; border-radius: 50%; background: var(--gold-soft); transform: translate(-50%, -40%); content: ""; }
-  .pi-bridge__levels { display: grid; width: min(100%, 11rem); min-height: 100%; margin: 0; padding: 0; border-left: 1px solid #65909e; list-style: none; }
-  .pi-bridge__levels li { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .35rem; padding: .35rem clamp(.35rem, 2vw, .9rem); color: #b7cbd0; font: 700 clamp(.65rem, 2.6vw, .86rem)/1.2 var(--pi-mono); }
-  .pi-bridge__levels li::before { position: absolute; left: 0; width: .45rem; height: .45rem; border: 1px solid #84a1ae; border-radius: 50%; background: var(--night); transform: translateX(-50%); content: ""; }
-  .pi-bridge__levels .is-active { background: #193444; color: var(--gold-soft); }
-  .pi-bridge__levels .is-active::before { border-color: var(--gold-soft); background: var(--gold-soft); }
+  .pi-bridge__stack { position: relative; isolation: isolate; width: min(100%, 17rem); aspect-ratio: 1.32; --rise: clamp(1.8rem, 4vw, 3rem); }
+  .pi-bridge__plane {
+    position: absolute; top: 50%; left: 50%; z-index: var(--deck); width: 65%; aspect-ratio: 1;
+    transform: translate(-50%, -50%) translateY(calc((1 - var(--deck)) * var(--rise))) rotateX(61deg) rotateZ(-30deg);
+    border: 1px solid #63818c; background-color: #1637479c;
+    background-image: linear-gradient(90deg, #577782 1px, transparent 1px), linear-gradient(#577782 1px, transparent 1px);
+    background-size: var(--cell) var(--cell); transition: transform 280ms ease, opacity 280ms ease;
+  }
+  .pi-bridge__plane.is-active { z-index: 3; border-color: var(--gold-soft); }
+  .pi-bridge__field { position: absolute; left: var(--field-x); top: var(--field-y); width: var(--cell); aspect-ratio: 1; transform: translate(-50%, -50%); border: 1px solid var(--gold-soft); background: #c69239; }
+  .pi-bridge__plane.is-active .pi-bridge__field { background: #ffe4a3; box-shadow: 0 0 .55rem #ffc356; }
+  [data-pi-perspective="top"] .pi-bridge__plane { transform: translate(-50%, -50%); }
+  [data-pi-perspective="top"] .pi-bridge__plane:not(.is-active) { opacity: 0; }
+  .pi-bridge__perspectives { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; width: min(100%, 18rem); }
+  .pi-bridge__perspectives button { min-height: 44px; padding: .45rem .35rem; border: 1px solid #63818c; background: var(--night); color: #edf4f2; font-size: .82rem; cursor: pointer; }
+  .pi-bridge__perspectives button[aria-pressed="true"] { border-color: var(--gold-soft); color: var(--gold-soft); }
+  .pi-bridge__decks figcaption { min-height: 2.5em; color: #c6dade; font-size: .85rem; text-align: center; }
+  [data-pi-perspective="stack"] .pi-bridge__top-copy, [data-pi-perspective="top"] .pi-bridge__stack-copy { display: none; }
   .pi-bridge__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem 1rem; }
   .pi-bridge__footer dl { display: grid; flex: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem 1rem; min-width: min(100%, 17rem); margin: 0; }
   .pi-bridge__footer dt { color: #afc8cf; font-size: .78rem; }
@@ -133,4 +166,13 @@ const first = stations[0];
   .pi-bridge__proof summary { padding-block: 1rem; cursor: pointer; font-weight: 650; }
   .pi-bridge__proof-body { max-width: 58ch; padding-bottom: .65rem; }
   .pi-bridge__proof-body p { margin-top: 0; }
+  @media (max-width: 560px) {
+    .pi-bridge__views { grid-template-columns: 1fr; }
+    .pi-bridge__decks { border-left: 0; border-top: 1px solid var(--night-line); }
+    .pi-bridge__dial { width: min(100%, 7rem); }
+    .pi-bridge__stack { --rise: 2.55rem; width: min(100%, 15rem); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pi-bridge__plane { transition: none; }
+  }
 </style>

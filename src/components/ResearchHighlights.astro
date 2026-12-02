@@ -1,0 +1,82 @@
+<section class="research-highlights section--line" id="forschungsbeitraege" aria-labelledby="research-highlights-title">
+  <div class="container">
+    <h2 id="research-highlights-title"><span class="lang-copy lang-copy--de">Drei prüfbare Beiträge</span><span class="lang-copy lang-copy--en">Three contributions to explore</span></h2>
+    <div class="research-highlights__cards">
+      <article class="research-highlights__card" aria-labelledby="highlight-scc003">
+        <p class="eyebrow"><span class="lang-copy lang-copy--de">Formales Ergebnis · Paper A</span><span class="lang-copy lang-copy--en">Formal result · Paper A</span></p>
+        <h3 id="highlight-scc003">SCC‑003</h3>
+        <p class="research-highlights__metric">
+          <strong>106 <span aria-hidden="true">/</span> 180</strong>
+          <span class="lang-copy lang-copy--de">Knoten und gerichtete Kanten</span><span class="lang-copy lang-copy--en">vertices and directed edges</span>
+        </p>
+        <p><span class="lang-copy lang-copy--de">Fünf Pascal‑Flächen werden entlang ihrer Seiten zyklisch verklebt. Der unabhängige Fachreview steht aus.</span><span class="lang-copy lang-copy--en">Five Pascal carriers are joined cyclically along their sides. Independent review is pending.</span></p>
+        <a class="text-link" href="/scc-003-r1/"><span class="lang-copy lang-copy--de">Zum SCC‑003‑Review</span><span class="lang-copy lang-copy--en">Open SCC‑003 review</span></a>
+      </article>
+      <article class="research-highlights__card" aria-labelledby="highlight-paper-c">
+        <p class="eyebrow"><span class="lang-copy lang-copy--de">Entstehungswege · Paper C</span><span class="lang-copy lang-copy--en">Construction histories · Paper C</span></p>
+        <h3 id="highlight-paper-c">Return without Identity</h3>
+        <p class="research-highlights__metric">
+          <strong>100 → 56</strong>
+          <span class="lang-copy lang-copy--de">Wege → Endklassen</span><span class="lang-copy lang-copy--en">histories → terminal classes</span>
+        </p>
+        <p><span class="lang-copy lang-copy--de">Mehrere zulässige Wege können dieselbe Endklasse ergeben. Für die Rekonstruktion des Wegs braucht es dann zusätzliche Angaben.</span><span class="lang-copy lang-copy--en">Several valid histories can lead to the same terminal class. Recovering a history then requires additional information.</span></p>
+        <a class="text-link" href="/A0_RETURN_WITHOUT_IDENTITY_PAPER.html#cases"><span class="lang-copy lang-copy--de">Fall in Paper C lesen</span><span class="lang-copy lang-copy--en">Read the case in Paper C</span></a>
+      </article>
+      <article class="research-highlights__card" aria-labelledby="highlight-primecube">
+        <p class="eyebrow"><span class="lang-copy lang-copy--de">Interaktive Probe</span><span class="lang-copy lang-copy--en">Interactive demonstration</span></p>
+        <h3 id="highlight-primecube">Primecube</h3>
+        <p class="research-highlights__metric">
+          <strong class="research-highlights__sequence">113 → 234 → 355</strong>
+          <span class="lang-copy lang-copy--de">Drei Decks · Phase 112</span><span class="lang-copy lang-copy--en">Three decks · phase 112</span>
+        </p>
+        <p><span class="lang-copy lang-copy--de">Wähle ein Deck und wechsle zur Draufsicht. Die drei Markierungen fallen auf dasselbe Feld.</span><span class="lang-copy lang-copy--en">Choose a deck and switch to the top view. The three markers meet in the same cell.</span></p>
+        <a class="text-link" href="#primecube-pi-bruecke"><span class="lang-copy lang-copy--de">Deckansicht ausprobieren</span><span class="lang-copy lang-copy--en">Try the deck view</span></a>
+      </article>
+    </div>
+
+    <article class="research-highlights__benchmark" id="forschungsbeitraege-methodenvergleich" aria-labelledby="research-benchmark-title">
+      <h3 id="research-benchmark-title"><span class="lang-copy lang-copy--de">10.000 Fälle im Vergleich</span><span class="lang-copy lang-copy--en">10,000 cases compared</span></h3>
+      <div>
+        <p><span class="lang-copy lang-copy--de">NEXAH und Standard‑Cospan/Pushout rekonstruierten beide Quellen in allen 10.000 Fällen exakt. Der NEXAH‑Record hält Naht, Verlust und Rückweg explizit fest und benötigt im Mittel 2,04‑mal so viele Bytes wie der kompakte Cospan‑Record.</span><span class="lang-copy lang-copy--en">NEXAH and standard cospan/pushout reconstructed both sources exactly in all 10,000 cases. The NEXAH record explicitly documents the seam, loss and return and uses 2.04 times as many bytes on average as the compact cospan record.</span></p>
+        <a class="text-link" href="/A0_SCIENTIFIC_POSITION_REPORT.html#ullinium-methods-1-5-benchmark-20261111"><span class="lang-copy lang-copy--de">Methodenvergleich ansehen</span><span class="lang-copy lang-copy--en">Read the benchmark</span></a>
+      </div>
+    </article>
+    <div class="research-highlights__contact">
+      <h3><span class="lang-copy lang-copy--de">Eine Frage zu den Ergebnissen?</span><span class="lang-copy lang-copy--en">A question about the results?</span></h3>
+      <a class="button button--secondary" href="/contact/"><span class="lang-copy lang-copy--de">Kontakt aufnehmen</span><span class="lang-copy lang-copy--en">Get in touch</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .research-highlights { padding-block: clamp(2.75rem, 6vw, 5.5rem); scroll-margin-top: 6rem; }
+  .research-highlights h2 { margin: 0 0 var(--space-4); font-size: var(--step-3); }
+  .research-highlights__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .research-highlights__card {
+    display: flex; flex-direction: column; min-width: 0; padding: clamp(1.05rem, 2.5vw, 1.65rem);
+    border: 1px solid var(--rule); border-top: 3px solid #8a6923; background: var(--surface-solid);
+  }
+  .research-highlights__card h3 { margin: .55rem 0 0; font-family: var(--serif); font-size: var(--step-2); line-height: 1.08; }
+  .research-highlights__card .eyebrow { margin: 0; color: #80621f; }
+  .research-highlights__card > p:not(.eyebrow) { color: var(--ink-soft); }
+  .research-highlights__card .text-link { align-self: flex-start; margin-top: auto; padding-top: .75rem; }
+  .research-highlights__metric { display: grid; gap: .2rem; margin: 1rem 0 0; padding-block: .8rem; border-block: 1px solid var(--rule); }
+  .research-highlights__metric strong { color: var(--ink); font-family: var(--serif); font-size: clamp(1.5rem, 2.7vw, 2.6rem); font-variant-numeric: lining-nums tabular-nums; line-height: 1; }
+  .research-highlights__metric .research-highlights__sequence { font-size: clamp(1.15rem, 2.3vw, 2rem); white-space: nowrap; }
+  .research-highlights__metric > span { font-size: .82rem; }
+  .research-highlights__benchmark {
+    display: grid; grid-template-columns: minmax(14rem, .75fr) minmax(0, 1.45fr); gap: .85rem clamp(1rem, 3vw, 2.5rem);
+    margin-top: 1rem; padding: clamp(1.05rem, 3.5vw, 2rem); background: var(--night); color: #dce8eb;
+  }
+  .research-highlights__benchmark h3 { margin: 0; color: #f1d27b; font-family: var(--serif); font-size: var(--step-2); line-height: 1.12; }
+  .research-highlights__benchmark p { margin: 0 0 .65rem; }
+  .research-highlights__benchmark a { color: #f4e4ae; }
+  .research-highlights__contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding: .8rem clamp(1.05rem, 3.5vw, 2rem); border: 1px solid var(--rule); border-top: 0; background: var(--surface-solid); }
+  .research-highlights__contact h3 { margin: 0; font: 400 var(--step-1)/1.2 var(--serif); }
+  .research-highlights a:focus-visible { outline: 2px solid #08788b; outline-offset: 4px; }
+  .research-highlights__benchmark a:focus-visible { outline-color: var(--cyan); }
+  @media (max-width: 760px) {
+    .research-highlights__cards, .research-highlights__benchmark { grid-template-columns: 1fr; }
+    .research-highlights__card .text-link, .research-highlights__benchmark .text-link { min-height: 44px; }
+  }
+</style>
