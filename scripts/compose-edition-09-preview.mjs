@@ -80,15 +80,11 @@ function frameEdition(html, language) {
     const link = event.target.closest("a");
     if (link && location.hash) link.hash = location.hash;
   });</script>`;
-  let framed = html
+  return html
     .replace("</head>", readerStyle + "</head>")
-    .replace('<div class="edition-view-links"', switcher + followSection + '<div class="edition-view-links"');
-  if (isEnglish) {
-    framed = framed
-      .replace('href="/library/#edition-09"', 'href="/library/?lang=en#edition-09"')
-      .replace('href="/forschen/#highlight-paper-c"', 'href="/forschen/?lang=en#highlight-paper-c"');
-  }
-  return framed;
+    .replace('<div class="edition-view-links"', switcher + followSection + '<div class="edition-view-links"')
+    .replace('href="/library/#edition-09"', `href="/library/?lang=${language}#edition-09"`)
+    .replace('href="/forschen/#highlight-paper-c"', `href="/forschen/?lang=${language}#highlight-paper-c"`);
 }
 
 for (const [language, languagePath, html] of [["de", "", book], ["en", "en/", englishInstruments(englishEdition(book))]]) {
