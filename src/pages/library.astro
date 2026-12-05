@@ -61,6 +61,16 @@ const orientationScience = requirePublication("orientation-science");
 
   <MathfieldBookFeature />
 
+  <section class="container edition-book-feature" id="edition-09" aria-labelledby="edition-09-title">
+    <article>
+      <p class="eyebrow"><span class="lang-copy lang-copy--de">Interaktiver Buchentwurf · Edition 0.9</span><span class="lang-copy lang-copy--en">Interactive book draft · Edition 0.9</span></p>
+      <h2 id="edition-09-title">The Art of Orientation</h2>
+      <p><span class="lang-copy lang-copy--de">Im Buch experimentieren, die Ausstellung erkunden oder an einem Pascal-Beispiel nachvollziehen, was für einen eindeutigen Rückweg fehlt.</span><span class="lang-copy lang-copy--en">Try the book’s experiments, explore the exhibition, or use a Pascal example to see what information is needed to recover an original path.</span></p>
+      <span class="lang-copy lang-copy--de"><a class="button" href="/library/the-art-of-orientation/#edition-lesekarte">Zur Lesekarte</a></span>
+      <span class="lang-copy lang-copy--en"><a class="button" href="/library/the-art-of-orientation/en/#edition-lesekarte">Open the reading map</a></span>
+    </article>
+  </section>
+
   <section class="container orientation-shelf" id="orientation-books" aria-labelledby="orientation-shelf-title">
     <header class="orientation-shelf__header">
       <div>
@@ -256,6 +266,11 @@ const orientationScience = requirePublication("orientation-science");
 </BaseLayout>
 
 <style>
+  .edition-book-feature { margin-block: 0 var(--space-7); scroll-margin-top: 6rem; }
+  .edition-book-feature article { border: 1px solid var(--line); padding: clamp(1.25rem, 3vw, 2.5rem); }
+  .edition-book-feature h2 { margin: .25rem 0 .65rem; }
+  .edition-book-feature p { max-width: 62ch; }
+
   .library-language-note {
     display: grid;
     grid-template-columns: minmax(8rem, .28fr) minmax(0, 1fr);
