@@ -33,7 +33,9 @@ function translateMarkup(html) {
 
 function translateTemplateChunk(content) {
   // The interpolated "Blatt" labels number the petals in Volume II.
-  return translateMarkup(content.replace(/(^|>)Blatt $/, "$1Petal "))
+  return translateMarkup(content
+    .replace(/(^|>)Blatt $/, "$1Petal ")
+    .replace(/^ – kuenstlerisches Portal(?=">)/, " – artistic portal"))
     .replace(/^[^<>]+$/, translate)
     .replace(/^[^<>]+(?=<)/, translate)
     .replace(/(?<=>)[^<>]+$/, translate);
