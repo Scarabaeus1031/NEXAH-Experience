@@ -57,7 +57,9 @@ test("the Library presents MathField as one living book with three source-bound 
 
   assert.match(library, /MathfieldBookFeature/);
   assert.match(library, /<MathfieldBookFeature \/>[\s\S]*library-language-note/);
-  assert.match(feature, /id="mathfield-book"/);
+  assert.match(library, /id="mathfield-book"/);
+  assert.match(library, /id="interaktive-buecher"[\s\S]*id="edition-09"[\s\S]*id="mathfield-book"/);
+  assert.match(feature, /id="mathfield-book-examples"/);
   assert.match(feature, /A0_MATHEMATICAL_JOINTS\.html#register-cut-aperture/);
   assert.doesNotMatch(feature, /A0_NUMBERMAGICK_GRID_RESEARCH\.html/);
   assert.equal((feature.match(/code: "0[123]"/g) ?? []).length, 3);
@@ -1101,8 +1103,8 @@ test("the Library presents one primary reading path before optional journeys and
   const page = await read("src/pages/library.astro");
   assert.match(page, /What would you like to read\?/);
   assert.match(page, /Was möchten Sie lesen\?/);
-  assert.match(page, /Die derzeit veröffentlichten Bücher und Reader liegen ausschließlich in englischer Sprache vor/);
-  assert.match(page, /The books and readers currently published here are available in English only/);
+  assert.match(page, /The Art of Orientation, Edition 0\.9, gibt es auf Deutsch und Englisch/);
+  assert.match(page, /The Art of Orientation, Edition 0\.9, is available in German and English/);
   assert.match(page, /Start here · Primary reading/);
   assert.match(page, /primaryReading = visitorGuide/);
   assert.match(page, /Begin reading/);

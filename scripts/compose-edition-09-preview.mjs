@@ -72,6 +72,12 @@ const readerStyle = `<style id="edition-09-website-reader-style">
 
 function frameEdition(html, language) {
   const isEnglish = language === "en";
+  const mathfieldLink = isEnglish ? "Compare the full turn in MathField (German)" : "Die volle Runde im MathField vergleichen";
+  const mathfieldNote = isEnglish
+    ? "On the helix, the direction repeats and the deck changes. In MathField, the sine value repeats after a full turn while a second value changes."
+    : "Auf der Helix kehrt die Richtung wieder und das Deck wechselt. Im MathField kehrt nach einer vollen Runde der Sinuswert wieder, während sich ein zweiter Wert ändert.";
+  const deckStatus = /<p id="v3-status" role="status">[^<]+<\/p>/;
+  if (!deckStatus.test(html)) throw new Error("Missing deck status for the MathField link.");
   const switcher = `<span class="edition-language-switch" role="group" aria-label="${isEnglish ? "Language" : "Sprache"}">
     <a href="${route}#edition-lesekarte" lang="de" aria-label="Deutsch"${isEnglish ? "" : ' aria-current="page"'}>DE</a>
     <a href="${route}en/#edition-lesekarte" lang="en" aria-label="English"${isEnglish ? ' aria-current="page"' : ""}>EN</a>
@@ -83,6 +89,8 @@ function frameEdition(html, language) {
   return html
     .replace("</head>", readerStyle + "</head>")
     .replace('<div class="edition-view-links"', switcher + followSection + '<div class="edition-view-links"')
+    .replace(deckStatus, (status) => `${status}
+    <p class="muted" id="v3-mathfield-comparison">${mathfieldNote} <a href="/A0_MATHEMATICAL_JOINTS.html#return-layer-audit">${mathfieldLink}</a></p>`)
     .replace('href="/library/#edition-09"', `href="/library/?lang=${language}#edition-09"`)
     .replace('href="/forschen/#highlight-paper-c"', `href="/forschen/?lang=${language}#highlight-paper-c"`);
 }

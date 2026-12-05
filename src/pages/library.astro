@@ -5,6 +5,7 @@ import MathfieldBookFeature from "@/components/library/MathfieldBookFeature.astr
 import PublicationCover from "@/components/library/PublicationCover.astro";
 import { getPublicationExcerpt, publicationByRouteSlug, publicationCatalog, publications } from "@/data/catalog";
 import { books as readerBooks } from "@/data/library/books";
+import { withPublicRevision } from "@/data/public-route";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 
 const publicationTypes = [...new Set(publications.map((publication) => publication.type))].sort();
@@ -59,16 +60,31 @@ const orientationScience = requirePublication("orientation-science");
     </header>
   </section>
 
-  <MathfieldBookFeature />
-
-  <section class="container edition-book-feature" id="edition-09" aria-labelledby="edition-09-title">
-    <article>
-      <p class="eyebrow"><span class="lang-copy lang-copy--de">Interaktiver Buchentwurf · Edition 0.9</span><span class="lang-copy lang-copy--en">Interactive book draft · Edition 0.9</span></p>
-      <h2 id="edition-09-title">The Art of Orientation</h2>
-      <p><span class="lang-copy lang-copy--de">Im Buch experimentieren, die Ausstellung erkunden oder an einem Pascal-Beispiel nachvollziehen, was für einen eindeutigen Rückweg fehlt.</span><span class="lang-copy lang-copy--en">Try the book’s experiments, explore the exhibition, or use a Pascal example to see what information is needed to recover an original path.</span></p>
-      <span class="lang-copy lang-copy--de"><a class="button" href="/library/the-art-of-orientation/#edition-lesekarte">Zur Lesekarte</a></span>
-      <span class="lang-copy lang-copy--en"><a class="button" href="/library/the-art-of-orientation/en/#edition-lesekarte">Open the reading map</a></span>
-    </article>
+  <section class="container interactive-books" id="interaktive-buecher" aria-labelledby="interactive-books-title">
+    <h2 id="interactive-books-title"><span class="lang-copy lang-copy--de">Orientierung lesen und ausprobieren</span><span class="lang-copy lang-copy--en">Read and explore orientation</span></h2>
+    <div class="interactive-books__grid">
+      <article id="edition-09" aria-labelledby="edition-09-title">
+        <p class="eyebrow"><span class="lang-copy lang-copy--de">Interaktives Buch · Edition 0.9 · DE / EN</span><span class="lang-copy lang-copy--en">Interactive book · Edition 0.9 · DE / EN</span></p>
+        <h3 id="edition-09-title">The Art of Orientation</h3>
+        <p><span class="lang-copy lang-copy--de">Was verändert sich, wenn du den Blickwinkel wechselst? Erkunde das an Experimenten, Bildern und einer Ausstellung.</span><span class="lang-copy lang-copy--en">What changes when you change your viewpoint? Explore the question through experiments, images and an exhibition.</span></p>
+        <div class="interactive-books__action">
+          <span class="lang-copy lang-copy--de"><a class="button" href="/library/the-art-of-orientation/#edition-lesekarte">Lesekarte öffnen</a></span>
+          <span class="lang-copy lang-copy--en"><a class="button" href="/library/the-art-of-orientation/en/#edition-lesekarte">Open the reading map</a></span>
+        </div>
+      </article>
+      <article id="mathfield-book" aria-labelledby="mathfield-book-title">
+        <p class="eyebrow"><span class="lang-copy lang-copy--de">Lebendes Mathematikbuch · vorwiegend Deutsch</span><span class="lang-copy lang-copy--en">Living mathematics book · mainly in German</span></p>
+        <h3 id="mathfield-book-title">MathField</h3>
+        <p><span class="lang-copy lang-copy--de">Was bleibt bei einem Ansichtswechsel erhalten? Prüfe an mathematischen Instrumenten, welche Angaben du für einen eindeutigen Rückweg brauchst.</span><span class="lang-copy lang-copy--en">What stays the same when the view changes? Use mathematical instruments to check what information makes an exact return possible.</span></p>
+        <div class="interactive-books__action">
+          <a class="button" href={withPublicRevision("/A0_MATHEMATICAL_JOINTS.html#register-cut-aperture")} data-carry-question><span class="lang-copy lang-copy--de">MathField öffnen</span><span class="lang-copy lang-copy--en">Open MathField</span></a>
+        </div>
+      </article>
+    </div>
+    <details class="interactive-books__examples">
+      <summary><span class="lang-copy lang-copy--de">Drei Beispiele aus dem MathField</span><span class="lang-copy lang-copy--en">Three MathField examples (German)</span></summary>
+      <MathfieldBookFeature />
+    </details>
   </section>
 
   <section class="container orientation-shelf" id="orientation-books" aria-labelledby="orientation-shelf-title">
@@ -235,7 +251,7 @@ const orientationScience = requirePublication("orientation-science");
 
   <aside class="container library-language-note" aria-label="Language information">
     <strong><span class="lang-copy lang-copy--de">Sprachhinweis</span><span class="lang-copy lang-copy--en">Language note</span></strong>
-    <p><span class="lang-copy lang-copy--de">Die derzeit veröffentlichten Bücher und Reader liegen ausschließlich in englischer Sprache vor. Die deutsche Oberfläche ordnet den Zugang; sie übersetzt die Publikationen nicht.</span><span class="lang-copy lang-copy--en">The books and readers currently published here are available in English only. The interface organizes access; it does not translate the publications.</span></p>
+    <p><span class="lang-copy lang-copy--de">The Art of Orientation, Edition 0.9, gibt es auf Deutsch und Englisch. Das MathField ist vorwiegend auf Deutsch. Die meisten Bücher und Reader im Katalog sind auf Englisch.</span><span class="lang-copy lang-copy--en">The Art of Orientation, Edition 0.9, is available in German and English. MathField is mainly in German. Most books and readers in the catalogue are in English.</span></p>
   </aside>
 
   <script>
@@ -266,10 +282,19 @@ const orientationScience = requirePublication("orientation-science");
 </BaseLayout>
 
 <style>
-  .edition-book-feature { margin-block: 0 var(--space-7); scroll-margin-top: 6rem; }
-  .edition-book-feature article { border: 1px solid var(--line); padding: clamp(1.25rem, 3vw, 2.5rem); }
-  .edition-book-feature h2 { margin: .25rem 0 .65rem; }
-  .edition-book-feature p { max-width: 62ch; }
+  .interactive-books { margin-block: 0 var(--space-7); }
+  .interactive-books, .interactive-books article { scroll-margin-top: 6rem; }
+  .interactive-books h2 { margin: 0 0 var(--space-4); }
+  .interactive-books__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+  .interactive-books article { display: flex; flex-direction: column; border: 1px solid var(--line); padding: clamp(1.25rem, 3vw, 2.5rem); }
+  .interactive-books h3 { margin: .25rem 0 .65rem; font-size: clamp(1.65rem, 3vw, 2.65rem); line-height: 1.12; }
+  .interactive-books__action { margin-top: auto; padding-top: var(--space-3); }
+  .interactive-books__examples { margin-top: var(--space-4); }
+  .interactive-books__examples summary { padding-block: .8rem; cursor: pointer; }
+
+  @media (max-width: 640px) {
+    .interactive-books__grid { grid-template-columns: 1fr; }
+  }
 
   .library-language-note {
     display: grid;
