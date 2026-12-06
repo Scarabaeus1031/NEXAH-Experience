@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NumberMagick · Von der Zahl zur Welt · NEXAH</title>
+  <meta name="description" content="Fünf kurze Mathematikproben. Entdecke Zahlen, Flächen, binäre Adressen, Bewegung und Rückwege.">
+  <link rel="canonical" href="https://nexah.de/numbermagick/">
+  <link rel="stylesheet" href="/a0-public-bridge.css?rev=public-shell-r10-20261029">
+  <script defer src="/a0-public-bridge.js?rev=public-shell-r10-20261029"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f7f4ed; color: #152b37; font: 1rem/1.55 system-ui, sans-serif; }
+    main { width: min(100% - 2rem, 1140px); margin-inline: auto; }
+    .nm-levels { display: flex; flex-wrap: wrap; }
+    .nm-entry.story-hero {
+  padding: clamp(1.7rem, 3.5vw, 3.35rem) 0 1.4rem;
+}
+.nm-entry.story-hero h1 {
+  margin: 0;
+  color: #102a39;
+  font: 760 clamp(2.4rem, 6vw, 4.65rem)/1.07 system-ui, sans-serif;
+  letter-spacing: -.06em;
+}
+.nm-entry-subtitle {
+  margin: .28rem 0 1.25rem;
+  color: #425d66;
+  font: 1.18rem/1.35 Georgia, serif;
+}
+.nm-playground {
+  --nm-dark: #0c212c;
+  --nm-panel: #112c38;
+  --nm-line: #355b69;
+  --nm-ink: #edf7f6;
+  --nm-muted: #bdd2d5;
+  --nm-gold: #f0cd81;
+  --nm-cyan: #96e5e9;
+  --nm-pink: #f4a8d1;
+  display: grid;
+  grid-template-columns: minmax(0, .98fr) minmax(0, 1fr);
+  align-items: center;
+  background: radial-gradient(ellipse at 23% 38%, #143946, var(--nm-dark) 58%);
+  color: var(--nm-ink);
+  border: 1px solid #276075;
+  border-radius: 18px;
+  overflow: clip;
+}
+.nm-playground [hidden] { display: none; }
+.nm-orbit {
+  position: relative;
+  width: min(100%, 31rem);
+  margin: auto;
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+.nm-stops {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nm-stop-number { --nm-x: 50%; --nm-y: 16%; --nm-angle: -90deg; --nm-distance: 34%; --nm-tone: var(--nm-gold); }
+.nm-stop-joint { --nm-x: 82%; --nm-y: 39%; --nm-angle: -19deg; --nm-distance: 34%; --nm-tone: var(--nm-cyan); }
+.nm-stop-dimension { --nm-x: 70%; --nm-y: 82%; --nm-angle: 58deg; --nm-distance: 38%; --nm-tone: var(--nm-pink); }
+.nm-stop-motion { --nm-x: 30%; --nm-y: 82%; --nm-angle: 122deg; --nm-distance: 38%; --nm-tone: var(--nm-cyan); }
+.nm-stop-return { --nm-x: 18%; --nm-y: 39%; --nm-angle: -161deg; --nm-distance: 34%; --nm-tone: var(--nm-gold); }
+.nm-stops li::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--nm-distance);
+  border-top: 1px dashed var(--nm-tone);
+  opacity: .46;
+  content: "";
+  transform: rotate(var(--nm-angle));
+  transform-origin: left;
+  pointer-events: none;
+}
+.nm-stops a,
+.nm-hub {
+  position: absolute;
+  z-index: 1;
+  top: var(--nm-y, 50%);
+  left: var(--nm-x, 50%);
+  transform: translate(-50%, -50%);
+  width: 25%;
+  aspect-ratio: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: .22em;
+  border: 1.5px solid var(--nm-tone, var(--nm-gold));
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--nm-tone, var(--nm-gold)) 9%, var(--nm-dark));
+  color: var(--nm-ink);
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.13;
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+.nm-stops b, .nm-hub b {
+  color: var(--nm-tone, var(--nm-gold));
+  white-space: nowrap;
+  font-size: clamp(1.15rem, 6.4cqi, 2rem);
+  font-weight: 720;
+  line-height: 1.18;
+}
+.nm-stop-number b { font-size: clamp(.85rem, 4.7cqi, 1.42rem); }
+.nm-stops span, .nm-hub span {
+  font-size: clamp(.55rem, 2.45cqi, .75rem);
+  font-weight: 700;
+  letter-spacing: .035em;
+}
+.nm-stops a:hover,
+.nm-stops a[aria-current="step"] {
+  background: color-mix(in srgb, var(--nm-tone) 20%, var(--nm-dark));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--nm-tone) 19%, transparent);
+}
+.nm-hub {
+  width: 23%;
+  box-shadow: inset 0 0 0 .23rem var(--nm-dark), inset 0 0 0 .3rem #ad9058;
+}
+.nm-hub:hover { background: #29444b; }
+.nm-playground :focus-visible {
+  outline: 2px solid var(--nm-gold);
+  outline-offset: 4px;
+}
+
+.nm-stage-stack {
+  min-width: 0;
+  padding: clamp(1.1rem, 2.4vw, 2rem);
+  border-left: 1px solid var(--nm-line);
+}
+.nm-stage { scroll-margin-block-start: 2rem; }
+.nm-stage + .nm-stage { margin-top: 1.35rem; padding-top: 1.35rem; border-top: 1px solid var(--nm-line); }
+.nm-stage[hidden] + .nm-stage { margin-top: 0; padding-top: 0; border-top: 0; }
+.nm-controls h2 {
+  margin: 0 0 .8rem;
+  color: var(--nm-ink);
+  font: 700 clamp(1.3rem, 2.5vw, 1.85rem)/1.18 system-ui, sans-serif;
+  letter-spacing: -.025em;
+}
+.nm-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .38rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.nm-choices legend {
+  margin: 0 0 .3rem;
+  padding: 0;
+  color: var(--nm-muted);
+  font-size: .79rem;
+}
+.nm-choices label {
+  display: inline-flex;
+  align-items: center;
+  gap: .32rem;
+  min-height: 2.55rem;
+  padding: .32rem .62rem;
+  border: 1px solid #50717c;
+  border-radius: 7px;
+  color: var(--nm-ink);
+  font-size: .84rem;
+  cursor: pointer;
+}
+.nm-choices label:has(input:checked) {
+  border-color: var(--nm-cyan);
+  background: #25515b;
+}
+.nm-choices input { margin: 0; accent-color: var(--nm-cyan); }
+.nm-display {
+  margin-top: .9rem;
+  padding: .95rem .95rem 1rem;
+  min-height: 11.5rem;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  border: 1px solid var(--nm-line);
+  border-radius: 10px;
+  background: var(--nm-panel);
+}
+.nm-result { display: grid; justify-items: center; gap: .34rem; }
+.nm-result > strong { color: var(--nm-gold); font: 700 clamp(1.5rem, 3.1vw, 2.1rem)/1.2 system-ui, sans-serif; }
+.nm-result > span:not(.nm-dots, .nm-cells) { color: var(--nm-muted); font-size: .83rem; }
+.nm-dots,
+.nm-cells {
+  --nm-pitch: 1rem;
+  display: block;
+  width: calc(var(--nm-columns) * var(--nm-pitch));
+  height: calc(var(--nm-rows) * var(--nm-pitch));
+  margin-bottom: .3rem;
+  background: radial-gradient(circle, var(--nm-cyan) 28%, transparent 32%) 0 0/var(--nm-pitch) var(--nm-pitch);
+}
+.nm-paired-dots { display: flex; gap: .72rem; }
+.nm-cells {
+  background:
+    linear-gradient(to right, var(--nm-panel) 2px, transparent 2px),
+    linear-gradient(to bottom, var(--nm-panel) 2px, transparent 2px),
+    var(--nm-pink);
+  background-size: var(--nm-pitch) var(--nm-pitch);
+}
+.nm-square {
+  width: min(11rem, 100%);
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1.85rem 1.35rem;
+  gap: 2px;
+  margin-bottom: .25rem;
+  font-size: .71rem;
+  font-variant-numeric: tabular-nums;
+}
+.nm-square span { display: grid; place-items: center; background: #275360; }
+.nm-square span:last-child { background: #784b69; }
+.nm-square-corner span:last-child { background: var(--nm-pink); color: #1d2534; font-weight: 750; }
+.nm-axis {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 9rem;
+  margin: .45rem 0 .62rem;
+  height: 1rem;
+  border-bottom: 1px solid #84a1a7;
+  color: var(--nm-muted);
+  font-size: .76rem;
+}
+.nm-axis > i {
+  position: absolute;
+  left: 72%;
+  bottom: -.27rem;
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: var(--nm-cyan);
+  box-shadow: 0 0 .55rem #80ced6;
+}
+.nm-axis-negative > i { left: 23%; }
+.nm-word { display: flex; gap: .48rem; align-items: center; margin-bottom: .36rem; color: var(--nm-cyan); }
+.nm-word b {
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid var(--nm-line);
+  border-radius: 5px;
+  font-size: .86rem;
+  line-height: 1.5rem;
+}
+.nm-stage-nav {
+  display: flex;
+  gap: .55rem .8rem;
+  justify-content: space-between;
+  align-items: start;
+  flex-wrap: wrap;
+  padding: .85rem 0 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  color: var(--nm-muted);
+  font-size: .82rem;
+}
+.nm-stage-nav > div { display: flex; flex-wrap: wrap; gap: .28rem .7rem; }
+.nm-stage-nav a { color: var(--nm-cyan); }
+.nm-stage-nav .nm-next { color: var(--nm-gold); font-weight: 700; }
+.nm-map-link { display: none; }
+.nm-levels {
+  grid-column: 1 / -1;
+  justify-content: center;
+  gap: clamp(.85rem, 3vw, 2rem);
+  min-height: 3rem;
+  border-top: 1px solid var(--nm-line);
+}
+.nm-levels a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--nm-muted);
+  font-size: .73rem;
+  font-weight: 650;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.nm-levels a:hover { color: var(--nm-ink); }
+
+@media (max-width: 760px) {
+  .nm-playground { grid-template-columns: minmax(0, 1fr); }
+  .nm-orbit { width: min(100%, 25rem); }
+  .nm-stage-stack { border-left: 0; border-top: 1px solid var(--nm-line); }
+  .nm-map-link { display: inline-block; margin-top: .72rem; color: var(--nm-cyan); font-size: .8rem; }
+  .nm-stage { scroll-margin-block-start: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nm-stops a, .nm-hub { transition: none; }
+}
+
+  </style>
+</head>
+<body>
+  <main id="a0-public-content">
+    <section class="story-hero nm-entry" aria-labelledby="title">
+      <h1 id="title">NumberMagick</h1>
+      <p class="nm-entry-subtitle">Von der Zahl zur Welt</p>
+      <section id="playground" class="nm-playground" aria-label="Playground" data-nm-entry>
+    <nav class="nm-orbit" aria-label="Fünf Stationen im Playground">
+      <ol class="nm-stops">
+        <li class="nm-stop-number"><a href="#numbermagick-number" data-nm-stop aria-current="step"><b aria-hidden="true">2 · 5 · 10</b><span>NUMBER</span></a></li>
+        <li class="nm-stop-joint"><a href="#numbermagick-joint" data-nm-stop><b aria-hidden="true">3 + 1</b><span>JOINT</span></a></li>
+        <li class="nm-stop-dimension"><a href="#numbermagick-dimension" data-nm-stop><b aria-hidden="true">2ⁿ</b><span>DIMENSION</span></a></li>
+        <li class="nm-stop-motion"><a href="#numbermagick-motion" data-nm-stop><b aria-hidden="true">q<sub>B</sub>ⁿ</b><span>MOTION</span></a></li>
+        <li class="nm-stop-return"><a href="#numbermagick-return" data-nm-stop><b aria-hidden="true">↶</b><span>RETURN</span></a></li>
+      </ol>
+      <a class="nm-hub" href="#numbermagick-number" data-nm-stop aria-label="Q Grad, bei NUMBER beginnen"><b>Q°</b><span>EXPLORE</span></a>
+    </nav>
+    <div class="nm-stage-stack">
+
+    <article id="numbermagick-number" class="nm-stage" data-nm-stage tabindex="-1" aria-labelledby="nm-number-title">
+      <div class="nm-experiment">
+        <div class="nm-controls">
+          <h2 id="nm-number-title">Welche Zahl entsteht?</h2>
+          <fieldset class="nm-choices" aria-label="Zerlegung wählen">
+            <label><input type="radio" name="nm-number" value="ten" checked>2 · 5</label>
+            <label><input type="radio" name="nm-number" value="six">2 · 3</label>
+            <label><input type="radio" name="nm-number" value="nine">3²</label>
+            <label><input type="radio" name="nm-number" value="eight">2³</label>
+          </fieldset>
+        </div>
+        <div class="nm-display" aria-live="polite">
+          <div class="nm-result" data-nm-result="ten">
+            <span class="nm-dots" style="--nm-columns:5;--nm-rows:2" aria-hidden="true"></span>
+            <strong>2 · 5 = 10</strong><span>Die Basis unserer Dezimalzahlen.</span>
+          </div>
+          <div class="nm-result" data-nm-result="six">
+            <span class="nm-dots" style="--nm-columns:3;--nm-rows:2" aria-hidden="true"></span>
+            <strong>2 · 3 = 6</strong><span>Zwei Reihen mit je drei Punkten.</span>
+          </div>
+          <div class="nm-result" data-nm-result="nine">
+            <span class="nm-dots" style="--nm-columns:3;--nm-rows:3" aria-hidden="true"></span>
+            <strong>3² = 9</strong><span>Drei Reihen mit je drei Punkten.</span>
+          </div>
+          <div class="nm-result" data-nm-result="eight">
+            <div class="nm-paired-dots" aria-hidden="true">
+              <span class="nm-dots" style="--nm-columns:2;--nm-rows:2"></span>
+              <span class="nm-dots" style="--nm-columns:2;--nm-rows:2"></span>
+            </div>
+            <strong>2³ = 8</strong><span>Zwei Schichten mit je vier Punkten.</span>
+          </div>
+        </div>
+      </div>
+      <footer class="nm-stage-nav">
+        <a href="https://nexahedron.com/a0-human/start/A0_GAME_OF_WORLDS_PLAY?world=numbers#numbers">In Numbergame weiterzählen ↗</a>
+        <a class="nm-next" href="#numbermagick-joint" data-nm-stop>Weiter zu JOINT <span aria-hidden="true">→</span></a>
+      </footer>
+    </article>
+
+    <article id="numbermagick-joint" class="nm-stage" data-nm-stage tabindex="-1" aria-labelledby="nm-joint-title">
+      <div class="nm-experiment">
+        <div class="nm-controls">
+          <h2 id="nm-joint-title">Wo steckt die kleine Ecke?</h2>
+          <fieldset class="nm-choices" aria-label="Teil der Fläche wählen">
+            <label><input type="radio" name="nm-joint" value="whole" checked>Ganze Fläche</label>
+            <label><input type="radio" name="nm-joint" value="corner">Nur die Ecke</label>
+          </fieldset>
+        </div>
+        <div class="nm-display" aria-live="polite">
+          <div class="nm-result" data-nm-result="whole">
+            <div class="nm-square" aria-label="Schematische Fläche aus 40.000, 800, 800 und 16">
+              <span>40.000</span><span>800</span><span>800</span><span>16</span>
+            </div>
+            <strong>204² = 41.616</strong><span>Beide Seiten teilen sich in 200 und 4.</span>
+          </div>
+          <div class="nm-result" data-nm-result="corner">
+            <div class="nm-square nm-square-corner" aria-label="Hervorgehobene Ecke mit der Fläche 16">
+              <span>40.000</span><span>800</span><span>800</span><span>16</span>
+            </div>
+            <strong>4² = 16</strong><span>Das kleine Quadrat hat Seitenlänge 4.</span>
+          </div>
+        </div>
+      </div>
+      <footer class="nm-stage-nav">
+        <a href="https://nexah.de/A0_BOUNDARY_GRAPH_DEMONSTRATOR.html">Fläche im Boundary Graph zerlegen ↗</a>
+        <a class="nm-next" href="#numbermagick-dimension" data-nm-stop>Weiter zu DIMENSION <span aria-hidden="true">→</span></a>
+      </footer>
+    </article>
+
+    <article id="numbermagick-dimension" class="nm-stage" data-nm-stage tabindex="-1" aria-labelledby="nm-dimension-title">
+      <div class="nm-experiment">
+        <div class="nm-controls">
+          <h2 id="nm-dimension-title">Was ändert eine weitere Wahl?</h2>
+          <fieldset class="nm-choices">
+            <legend>Binäre Koordinaten</legend>
+            <label><input type="radio" name="nm-dimension" value="one">1</label>
+            <label><input type="radio" name="nm-dimension" value="two">2</label>
+            <label><input type="radio" name="nm-dimension" value="three" checked>3</label>
+            <label><input type="radio" name="nm-dimension" value="four">4</label>
+          </fieldset>
+        </div>
+        <div class="nm-display" aria-live="polite">
+          <div class="nm-result" data-nm-result="one">
+            <span class="nm-cells" style="--nm-columns:2;--nm-rows:1" aria-hidden="true"></span>
+            <strong>2 Adressen</strong><span>Pascal-Reihe 1 · 1</span>
+          </div>
+          <div class="nm-result" data-nm-result="two">
+            <span class="nm-cells" style="--nm-columns:2;--nm-rows:2" aria-hidden="true"></span>
+            <strong>4 Adressen</strong><span>Pascal-Reihe 1 · 2 · 1</span>
+          </div>
+          <div class="nm-result" data-nm-result="three">
+            <span class="nm-cells" style="--nm-columns:4;--nm-rows:2" aria-hidden="true"></span>
+            <strong>8 Adressen</strong><span>Pascal-Reihe 1 · 3 · 3 · 1</span>
+          </div>
+          <div class="nm-result" data-nm-result="four">
+            <span class="nm-cells" style="--nm-columns:4;--nm-rows:4" aria-hidden="true"></span>
+            <strong>16 Adressen</strong><span>Pascal-Reihe 1 · 4 · 6 · 4 · 1</span>
+          </div>
+        </div>
+      </div>
+      <footer class="nm-stage-nav">
+        <div>
+          <a href="https://nexah.de/laboratory/roedelheim-observatory/rooms/root-space-eight-to-sixteen/">Tessarec 8 → 16 öffnen ↗</a>
+          <a href="https://nexahedron.com/a0-human/start/A0_NUMBERMAGICK_GRID_RESEARCH#pascal-thread-demonstrator">Pascal-Faden bewegen ↗</a>
+        </div>
+        <a class="nm-next" href="#numbermagick-motion" data-nm-stop>Weiter zu MOTION <span aria-hidden="true">→</span></a>
+      </footer>
+    </article>
+
+    <article id="numbermagick-motion" class="nm-stage" data-nm-stage tabindex="-1" aria-labelledby="nm-motion-title">
+      <div class="nm-experiment">
+        <div class="nm-controls">
+          <h2 id="nm-motion-title">Wohin führt derselbe Schritt?</h2>
+          <fieldset class="nm-choices">
+            <legend>Quaternion Binary Lift</legend>
+            <label><input type="radio" name="nm-motion" value="start" checked>Start</label>
+            <label><input type="radio" name="nm-motion" value="three">3 Schritte</label>
+            <label><input type="radio" name="nm-motion" value="six">6 Schritte</label>
+          </fieldset>
+        </div>
+        <div class="nm-display" aria-live="polite">
+          <div class="nm-result" data-nm-result="start">
+            <div class="nm-axis" aria-hidden="true"><span>−</span><i></i><span>+</span></div>
+            <strong>q<sub>B</sub>⁰ = 1</strong><span>Die Folge startet auf der positiven reellen Achse.</span>
+          </div>
+          <div class="nm-result" data-nm-result="three">
+            <div class="nm-axis nm-axis-negative" aria-hidden="true"><span>−</span><i></i><span>+</span></div>
+            <strong>q<sub>B</sub>³ = −8</strong><span>Nach drei Schritten liegt der Wert auf der Gegenseite.</span>
+          </div>
+          <div class="nm-result" data-nm-result="six">
+            <div class="nm-axis" aria-hidden="true"><span>−</span><i></i><span>+</span></div>
+            <strong>q<sub>B</sub>⁶ = 64</strong><span>Die positive Ausrichtung kehrt zurück. Der Betrag ist gewachsen.</span>
+          </div>
+        </div>
+      </div>
+      <footer class="nm-stage-nav">
+        <div>
+          
+          <a href="https://nexah.de/library/the-art-of-orientation/?spore=11#demo-pentagon">Pascal-Faltung im Buch öffnen ↗</a>
+        </div>
+        <a class="nm-next" href="#numbermagick-return" data-nm-stop>Weiter zu RETURN <span aria-hidden="true">→</span></a>
+      </footer>
+    </article>
+
+    <article id="numbermagick-return" class="nm-stage" data-nm-stage tabindex="-1" aria-labelledby="nm-return-title">
+      <div class="nm-experiment">
+        <div class="nm-controls">
+          <h2 id="nm-return-title">Was verrät das Ziel über den Weg?</h2>
+          <fieldset class="nm-choices">
+            <legend>Wähle die Reihenfolge</legend>
+            <label><input type="radio" name="nm-return" value="lr" checked>Links, rechts</label>
+            <label><input type="radio" name="nm-return" value="rl">Rechts, links</label>
+          </fieldset>
+        </div>
+        <div class="nm-display" aria-live="polite">
+          <div class="nm-result" data-nm-result="lr">
+            <div class="nm-word" aria-label="Links, dann rechts"><b>L</b><span aria-hidden="true">→</span><b>R</b></div>
+            <strong>Endpunkt (2, 1)</strong><span>Zwei Schritte, davon einer nach rechts.</span>
+          </div>
+          <div class="nm-result" data-nm-result="rl">
+            <div class="nm-word" aria-label="Rechts, dann links"><b>R</b><span aria-hidden="true">→</span><b>L</b></div>
+            <strong>Endpunkt (2, 1)</strong><span>Die Reihenfolge wechselt. Der Endpunkt bleibt gleich.</span>
+          </div>
+        </div>
+      </div>
+      <footer class="nm-stage-nav">
+        <div>
+          <a href="https://nexahedron.com/a0-human/start/A0_ORIENTATION_CONTROLLER_BENCH#ocbRecordReplay">Record / Play / Return öffnen ↗</a>
+          <a href="https://nexah.de/A0_RETURN_WITHOUT_IDENTITY_PAPER.html#cases">BL‑021: 100 Wege, 56 Klassen ↗</a>
+          
+        </div>
+        <a class="nm-next" href="#numbermagick-number" data-nm-stop>Zurück zu NUMBER <span aria-hidden="true">↺</span></a>
+      </footer>
+    </article>
+      <a class="nm-map-link" href="#playground">Alle Stationen ↑</a>
+    </div>
+    <nav class="nm-levels" aria-label="NumberMagick-Bereiche">
+      <a href="#playground">Playground</a>
+      <a href="/A0_MATHEMATICAL_JOINTS.html#return-layer-audit">Im MathField vertiefen</a>
+      <a href="/A0_SCIENCE.html#science-examples">Zurück zu A0 Science</a>
+    </nav>
+  </section>
+    </section>
+  </main>
+  <script id="numbermagick-entry-controller">
+(() => {
+  const entry = document.querySelector('[data-nm-entry]');
+  const stages = [...entry.querySelectorAll('[data-nm-stage]')];
+  const stops = [...entry.querySelectorAll('.nm-stops a')];
+  const findStage = hash => stages.find(stage => '#' + stage.id === hash);
+
+  function showStage(current) {
+    for (const stage of stages) stage.hidden = stage !== current;
+    for (const stop of stops) {
+      if (stop.hash === '#' + current.id) stop.setAttribute('aria-current', 'step');
+      else stop.removeAttribute('aria-current');
+    }
+  }
+
+  function showChoice(stage) {
+    const checked = stage.querySelector('input[type="radio"]:checked');
+    for (const result of stage.querySelectorAll('[data-nm-result]')) {
+      result.hidden = result.dataset.nmResult !== checked.value;
+    }
+  }
+
+  for (const stage of stages) showChoice(stage);
+  showStage(findStage(location.hash) || stages[0]);
+  entry.addEventListener('change', event => {
+    const stage = event.target.closest('[data-nm-stage]');
+    if (stage) showChoice(stage);
+  });
+  entry.addEventListener('click', event => {
+    const stop = event.target.closest('a[data-nm-stop]');
+    if (stop && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+      showStage(findStage(stop.hash));
+    }
+  });
+  window.addEventListener('hashchange', () => {
+    const stage = findStage(location.hash);
+    if (stage) showStage(stage);
+    else if (!location.hash) showStage(stages[0]);
+  });
+})();
+</script>
+</body>
+</html>
