@@ -1,0 +1,78 @@
+{
+  "candidate": "MIWA RC2 + MILVA/π · room-only",
+  "identity": "ROO:MIWA / ART:MIWA:MAIN",
+  "preview": "OWNER_STAGING",
+  "channel": "nexah.de",
+  "production_url": "https://nexah.de/laboratory/roedelheim-observatory/rooms/miwa-aperture-andromeda/",
+  "state": "LOCAL REVIEW / OWNER ACCEPTANCE PENDING / NO PUSH / NO DEPLOYMENT / NO NSN",
+  "website": {
+    "repository": "NEXAH-Experience",
+    "branch": "codex/five-h-binding",
+    "base_revision": "d0a34a4",
+    "source": "src/pages/laboratory/roedelheim-observatory/rooms/[room].astro",
+    "state": "local/uncommitted"
+  },
+  "science_source": {
+    "revision": "4fddcb07a3e9193f76fec74f004e6d20569701e0",
+    "path": "SCIENCE_LAB/EXPORTS/MIWA_PINEAP_AN_DROMEDA.html",
+    "sha256": "728c81a948fb65173da749aed3d49044c4b05c6366e1cab929c3cadeadbc2f49"
+  },
+  "milva_source": {
+    "revision": "b69269f19f40399c135d6eb115892972f7f3a75a",
+    "path": "SCIENCE_LAB/EXPORTS/MIWA_PINEAP_AN_DROMEDA.html",
+    "sha256": "7baac0174b7cae3e6c2f9ef949a198cea3011e2fe2ca828e038051537787c1f1"
+  },
+  "scope": [
+    "M31 reading entry",
+    "archived Jupiter models 2023-01-01 to 2023-01-08 TDB",
+    "unreviewed Sco–Cen pair",
+    "MILVA/π"
+  ],
+  "excluded": [
+    "mirror demo",
+    "Saturn orbital-pole extension",
+    "1I–3I extension",
+    "internal return links",
+    "Bench preset helper",
+    "all shared asset writes"
+  ],
+  "live_comparison": {
+    "checked": "2026-12-08",
+    "candidate_script_paths": "HTTP 404 for both prior deep paths",
+    "light_time_bridge": {
+      "path": "/a0-light-time-measurement-bridge.js",
+      "http": 200,
+      "sha256": "6697c698be17e74b084c20a572726cc11fbe72d4422be13af6cbe75d1278327c",
+      "action": "reuse byte-identical public copy; no write"
+    },
+    "bench_presets": {
+      "path": "/a0-bench-source-presets.js",
+      "http": 404,
+      "action": "omit internal preset adapter; no public dependency"
+    },
+    "base_layout_stylesheet": {
+      "path": "/_astro/BaseLayout.Da-n7dE7.css",
+      "http": 200,
+      "sha256": "efc5f9652edda79662f6dd8a45505406326d713842ffa0a2359358ce408e5983",
+      "action": "reuse byte-identical public copy; no write"
+    }
+  },
+  "files": {
+    "laboratory/roedelheim-observatory/rooms/miwa-aperture-andromeda/index.html": "41d30788cbd93ef44d8eb48f8f0ac488de37f2d325c851550f41a0c4617f48b6",
+    "observatory-rooms/miwa-aperture-andromeda/index.html": "38f9b621fb240f4264e98b60a8fb615947d0268dca73a2bcf79790f8bb94e771",
+    "observatory-rooms/miwa-aperture-andromeda/MIWA_GAIA_PRESETS.js": "172db259ba688635be4a55957b43f8aa95f778a772568fbe1fd9e509019318a9",
+    "observatory-rooms/miwa-aperture-andromeda/MIWA_JUPITER_2023_WEEK.js": "82f2eb3bf232d19a6a52d79984f01359d891e326f9f83c853e37787d9926b201",
+    "observatory-rooms/miwa-aperture-andromeda/MIWA_GAIA_ANDROMEDA_FIELD.csv": "8addd8921b207e25de12dddfba1c81fddfa1a753298673367aec262d20bf8683",
+    "observatory-rooms/miwa-aperture-andromeda/MIWA_GAIA_PRESET_MANIFEST.json": "7f67bf1d30b5cf2f015c00291ae06bdafb3dfbfa14d3ef51e86358db91dd2e2f",
+    "observatory-rooms/miwa-aperture-andromeda/MIWA_GAIA_BRIDGE_README.md": "66a5d9359e3e00ef6bc4994d938ef45bee8de5254f057c9d2e471b7714838a34",
+    "observatory-rooms/miwa-aperture-andromeda/MIWA_PINEAP_STAR_MAP_TEMPLATE.csv": "71bfe9779090d67113dd5e86c7e06147b47e48834abc12e8ebffe6b7f279418f",
+    "observatory-rooms/miwa-aperture-andromeda/MIWA_SCALE_EPOCH_DESIGN_GATE.md": "6ea2d5c8ca27fb79355e21c3e230b7466793065e5b7fcc76f796752e7f8bb734",
+    "observatory-rooms/miwa-aperture-andromeda/MIWA_SCO_CEN_COMPARISON/preset.js": "8cebc43b89b37d39ad41dbf51d47dff2208abd338bffe3e6c68f14248b509ab1",
+    "observatory-rooms/miwa-aperture-andromeda/MIWA_SCO_CEN_COMPARISON/manifest.json": "0eb45b63812e08f5cb3d9701f4e187a907e980eb5a269636c94c6e2c8addb2af",
+    "observatory-rooms/miwa-aperture-andromeda/MIWA_SCO_CEN_COMPARISON/gaia-source-query.adql": "bb20f81f9a86a939e6702189eb8ecdb87355dbb99acfa7e93944836a812c8e68",
+    "observatory-rooms/miwa-aperture-andromeda/jpl/sources.json": "7b12179bd63425e494cb91f77e159d924ec16a4b08dbdd6465217304464a6b22",
+    "observatory-rooms/miwa-aperture-andromeda/jpl/horizons-501.txt.gz": "704f165159fb30f4b4fe54f83e6c02182f45cdded6b3867e760a4fe55c18ea14",
+    "observatory-rooms/miwa-aperture-andromeda/jpl/horizons-502.txt.gz": "f2e53eb90c621d6fbb6b797ef6ba5b46d6766f32688700680ccfa1288515af78",
+    "observatory-rooms/miwa-aperture-andromeda/jpl/horizons-503.txt.gz": "e8a4f2aded74ce7226eca5fc102788c0a6eae7b2f5e9711117148e6801a5cc44"
+  }
+}
