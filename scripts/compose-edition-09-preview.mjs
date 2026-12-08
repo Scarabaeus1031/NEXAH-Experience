@@ -17,7 +17,7 @@ if (sha256(source) !== acceptedSource) {
 }
 
 const route = "/library/the-art-of-orientation/";
-for (const [page, anchor] of [["library", "edition-lesekarte"], ["forschen", "edition-forschung"]]) {
+for (const [page, anchor] of [["library", "top"], ["forschen", "edition-forschung"]]) {
   const entrance = await readFile(path.join(outputDirectory, page, "index.html"), "utf8");
   for (const languagePath of ["", "en/"]) {
     if (!entrance.includes(`href="${route}${languagePath}#${anchor}"`)) {
