@@ -39,9 +39,12 @@ const htmlFiles = await collectHtml(root);
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
   const route = routeFor(file);
+  // Inline code can contain HTML templates whose URLs are resolved at runtime.
+  // Keep the script tags themselves so external script sources are still checked.
+  const markup = html.replace(/(<script\b[^>]*>)[\s\S]*?<\/script\s*>/gi, "$1</script>");
   const references = [
-    ...html.matchAll(/\bhref=["']([^"']+)["']/g),
-    ...html.matchAll(/<(?:iframe|script)\b[^>]*?\ssrc\s*=\s*["']([^"']+)["']/gi),
+    ...markup.matchAll(/\bhref=["']([^"']+)["']/g),
+    ...markup.matchAll(/<(?:iframe|script)\b[^>]*?\ssrc\s*=\s*["']([^"']+)["']/gi),
   ];
   for (const match of references) {
     const href = match[1].replaceAll("&amp;", "&");

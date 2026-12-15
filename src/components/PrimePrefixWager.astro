@@ -1,0 +1,86 @@
+---
+const cases = [
+  { prefix: 4774, offset: 159, steps: 11 },
+  { prefix: 7447, offset: 261, steps: 13 },
+];
+const evidence = "./4774-7447/";
+---
+
+<article id="primzahlwette-4774-7447" aria-labelledby="prime-prefix-title">
+  <style is:inline>
+    #primzahlwette-4774-7447 {
+      display: grid;
+      gap: .9rem;
+      margin-block: 1.25rem;
+      padding: clamp(1.05rem, 3.5vw, 2rem);
+      border: 1px solid var(--rule, #c9c4b8);
+      border-left: 3px solid #8a6923;
+      background: var(--surface-solid, #fffdf8);
+      scroll-margin-top: 6rem;
+    }
+    #primzahlwette-4774-7447 :is(h3, p, ul) { margin: 0; }
+    #primzahlwette-4774-7447 h3 { font: 400 var(--step-3, 1.8rem)/1.1 var(--serif, Georgia, serif); }
+    #primzahlwette-4774-7447 .prime-prefix-cases {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+      gap: .7rem;
+      list-style: none;
+      padding: 0;
+    }
+    #primzahlwette-4774-7447 .prime-prefix-cases li {
+      display: grid;
+      gap: .35rem;
+      padding: .8rem 1rem;
+      border: 1px solid var(--rule, #c9c4b8);
+      border-radius: .2rem;
+    }
+    #primzahlwette-4774-7447 .prime-prefix-cases strong {
+      font: 600 clamp(1.35rem, 2.4vw, 2rem)/1.1 var(--serif, Georgia, serif);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    #primzahlwette-4774-7447 details { border-top: 1px solid var(--rule, #c9c4b8); padding-top: .65rem; }
+    #primzahlwette-4774-7447 summary { cursor: pointer; font-weight: 650; }
+    #primzahlwette-4774-7447 details p { margin-top: .55rem; }
+    #primzahlwette-4774-7447 a { text-underline-offset: .2em; }
+  </style>
+  <h3 id="prime-prefix-title">
+    <span class="lang-copy lang-copy--de">4774 ↔ 7447 · Wo steht die erste Primzahl?</span>
+    <span class="lang-copy lang-copy--en">4774 ↔ 7447 · Where is the first prime?</span>
+  </h3>
+  <p>
+    <span class="lang-copy lang-copy--de">Eine Wette aus einem Video von <em>Proof &amp; Parallax</em> fixiert die ersten 47 Stellen einer 100-stelligen Zahl. Kann man die übrigen 53 so wählen, dass sie prim wird? Wir tauschen die Blöcke 47 und 74, ergänzen je 43 Nullen zum festen Anfang und suchen für beide Starts den ersten Treffer.</span>
+    <span class="lang-copy lang-copy--en">A wager from a <em>Proof &amp; Parallax</em> video fixes the first 47 digits of a 100-digit number. Can the remaining 53 digits make it prime? We swap the blocks 47 and 74, append 43 zeros to each fixed prefix, and find the first prime for each start.</span>
+  </p>
+  <ul class="prime-prefix-cases">
+    {cases.map(({ prefix, offset, steps }) => (
+      <li>
+        <span><span class="lang-copy lang-copy--de">Ab</span><span class="lang-copy lang-copy--en">From</span> {prefix} × 10<sup>96</sup></span>
+        <strong>+{offset}</strong>
+        <span class="lang-copy lang-copy--de">{offset} zusammengesetzte Zahlen davor <span>(+0 bis +{offset - 1})</span></span>
+        <span class="lang-copy lang-copy--en">{offset} composite integers before it <span>(+0 to +{offset - 1})</span></span>
+        <a href={`${evidence}cert-${prefix}.gp`} download>
+          <span class="lang-copy lang-copy--de">Zertifikat {prefix} · {steps} ECPP-Schritte (GP)</span>
+          <span class="lang-copy lang-copy--en">Certificate {prefix} · {steps} ECPP steps (GP)</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p>
+    <span class="lang-copy lang-copy--de">Die beiden Zertifikate beweisen die Primalität der Treffer. Dass es die <em>ersten</em> sind, belegen alle <strong>420 Vorgänger</strong>. Für 419 genügt je ein echter Teiler. Bei 7447 × 10<sup>96</sup> + 139 zeigt ein Fermat-Zeuge zur Basis 2, dass die Zahl zusammengesetzt ist.</span>
+    <span class="lang-copy lang-copy--en">The two certificates prove primality. All <strong>420 preceding integers</strong> establish that these are the <em>first</em> primes in their blocks. A proper divisor suffices in 419 cases. At 7447 × 10<sup>96</sup> + 139, a base-2 Fermat witness proves compositeness.</span>
+  </p>
+  <p>
+    <a href={evidence + "divisors.json"} download><span class="lang-copy lang-copy--de">420 Vorgängerbelege (JSON)</span><span class="lang-copy lang-copy--en">420 compositeness witnesses (JSON)</span></a>
+    · <a href={evidence + "verify.py"} download><span class="lang-copy lang-copy--de">Prüfskript (Python)</span><span class="lang-copy lang-copy--en">Verification script (Python)</span></a>
+    <span class="lang-copy lang-copy--de"> · Alle vier Dateien im selben Ordner speichern und mit Python 3 und PARI/GP <code>python3 verify.py</code> ausführen.</span>
+    <span class="lang-copy lang-copy--en"> · Save all four files in one directory and run <code>python3 verify.py</code> with Python 3 and PARI/GP.</span>
+  </p>
+  <details>
+    <summary><span class="lang-copy lang-copy--de">21 % · Garantie unter der Riemann-Hypothese</span><span class="lang-copy lang-copy--en">21% · Guarantee assuming the Riemann hypothesis</span></summary>
+    <p>
+      <span class="lang-copy lang-copy--de"><strong>Unter der Riemann-Hypothese</strong> liegt nach Satz 5 von Carneiro, Milinovich und Soundararajan für jedes <var>x</var> ≥ 4 eine Primzahl im Intervall von <var>x</var> bis <var>x</var> + (22/25)√<var>x</var> ln(<var>x</var>). Für 100-stellige Starts gilt <var>x</var> &lt; 10<sup>100</sup>. Setzt man 10<sup>100</sup> in die wachsende Abstandsschranke ein und teilt durch die 10<sup>53</sup> Endungen, ergeben sich rund 20,26 %. Daraus kommt die aufgerundete 21‑%-Marke. Die beiden exakten Treffer oben folgen aus den Zertifikaten und den Vorgängerbelegen.</span>
+      <span class="lang-copy lang-copy--en"><strong>Assuming the Riemann hypothesis</strong>, Theorem 5 of Carneiro, Milinovich and Soundararajan gives a prime between <var>x</var> and <var>x</var> + (22/25)√<var>x</var> ln(<var>x</var>) for every <var>x</var> ≥ 4. Every 100-digit start is below 10<sup>100</sup>. Evaluating the increasing bound there and dividing by the 10<sup>53</sup> possible endings gives about 20.26%. The video rounds up to 21%. The two exact results above follow from their certificates and compositeness witnesses.</span>
+    </p>
+    <p><a href="https://arxiv.org/pdf/1708.04122#page=5"><em>Fourier optimization and prime gaps</em> · <span class="lang-copy lang-copy--de">Satz 5</span><span class="lang-copy lang-copy--en">Theorem 5</span></a></p>
+  </details>
+</article>
