@@ -1,0 +1,64 @@
+<article id="c4-bitkosten" aria-labelledby="c4-bitkosten-title">
+  <style is:inline>
+    #c4-bitkosten {
+      display: grid;
+      gap: .85rem;
+      margin-block: 1.25rem;
+      padding: clamp(1.05rem, 3.5vw, 2rem);
+      border: 1px solid var(--rule, #c9c4b8);
+      border-left: 3px solid #8a6923;
+      background: var(--surface-solid, #fffdf8);
+      scroll-margin-top: 6rem;
+    }
+    #c4-bitkosten :is(h3, p) { margin: 0; }
+    #c4-bitkosten h3 { font: 400 var(--step-3, 1.8rem)/1.1 var(--serif, Georgia, serif); }
+    #c4-bitkosten table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    #c4-bitkosten caption { text-align: left; padding-bottom: .35rem; font-weight: 650; }
+    #c4-bitkosten :is(th, td) { padding: .5rem .3rem; border-bottom: 1px solid var(--rule, #c9c4b8); text-align: right; }
+    #c4-bitkosten th:first-child { text-align: left; }
+    #c4-bitkosten details { border-top: 1px solid var(--rule, #c9c4b8); padding-top: .65rem; }
+    #c4-bitkosten summary { cursor: pointer; font-weight: 650; }
+    #c4-bitkosten details p { margin-top: .5rem; }
+  </style>
+  <h3 id="c4-bitkosten-title">
+    <span class="lang-copy lang-copy--de">C4 · Was kostet es, die Wortlänge beim Drehen zu halten?</span>
+    <span class="lang-copy lang-copy--en">C4 · What does it cost to preserve codeword length under rotation?</span>
+  </h3>
+  <p>
+    <span class="lang-copy lang-copy--de">Auf fünf Pascal-Flächen fallen 140 Positionen in 106 Klassen. C4 speichert die Klasse in einem festen 7‑Bit‑Feld und ergänzt genug Bits, um die ursprüngliche Position zurückzugewinnen. Im Mittel sind <strong>7,535714 Bit pro Position</strong> das Minimum, wenn Drehungen die Länge jedes Codeworts erhalten.</span>
+    <span class="lang-copy lang-copy--en">On five Pascal faces, 140 positions fall into 106 classes. C4 stores the class in a fixed 7-bit field and adds enough bits to recover the original position. An average of <strong>7.535714 bits per position</strong> is the minimum when rotation must preserve each codeword’s length.</span>
+  </p>
+  <table>
+    <caption><span class="lang-copy lang-copy--de">Zwei Codes für dieselben 140 Positionen</span><span class="lang-copy lang-copy--en">Two codes for the same 140 positions</span></caption>
+    <thead>
+      <tr>
+        <th scope="col">Code</th>
+        <th scope="col"><span class="lang-copy lang-copy--de">Bit gesamt</span><span class="lang-copy lang-copy--en">Total bits</span></th>
+        <th scope="col"><span class="lang-copy lang-copy--de">Exakt zurück</span><span class="lang-copy lang-copy--en">Exact decodes</span></th>
+        <th scope="col"><span class="lang-copy lang-copy--de">Länge nach Drehung gleich</span><span class="lang-copy lang-copy--en">Same length after rotation</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">C4</th><td><span class="lang-copy lang-copy--de">1.055</span><span class="lang-copy lang-copy--en">1,055</span></td><td>140/140</td><td>140/140</td></tr>
+      <tr>
+        <th scope="row"><span class="lang-copy lang-copy--de">Kürzerer Präfixcode</span><span class="lang-copy lang-copy--en">Shorter prefix code</span></th>
+        <td><span class="lang-copy lang-copy--de">1.052</span><span class="lang-copy lang-copy--en">1,052</span></td><td>140/140</td><td>138/140</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    <span class="lang-copy lang-copy--de">Die drei zusätzlichen Bits über alle 140 Positionen sichern den Austausch eines gedrehten Codeworts am selben bekannten Bitoffset. In der Gegenprobe <strong>F‑A0‑25</strong> waren <strong>3 von 3 Datensätzen</strong> vollständig rekonstruierbar. Bei <strong>1 von 3 Datensätzen</strong> sank der Bitbedarf gegenüber festen Quell-IDs. Das war der C4-Fall. Die vorab festgelegte Schwelle lag bei 2 von 3.</span>
+    <span class="lang-copy lang-copy--en">Across the 140 positions, the three extra bits let a rotated codeword replace its original at the same known bit offset. In the <strong>F‑A0‑25</strong> cross-check, <strong>3 of 3 datasets</strong> were fully recoverable. Only <strong>1 of 3</strong> saved bits against fixed-width source IDs, the C4 case. The preregistered threshold was 2 of 3.</span>
+  </p>
+  <details>
+    <summary><span class="lang-copy lang-copy--de">Wie die Bitkosten entstehen</span><span class="lang-copy lang-copy--en">How the bit counts add up</span></summary>
+    <p>
+      <span class="lang-copy lang-copy--de">Das 7‑Bit‑Feld kostet 980 Bit. Die 75 Einzelklassen brauchen keinen Zusatz, die 30 Zweierklassen zusammen 60 Bit. Die fünf Positionen der letzten Klasse gehen durch Rotation ineinander über. Gleich lange Zusatzwörter brauchen dort je drei Bit, zusammen 15. Damit ergibt sich <code>(980 + 60 + 15) / 140 = 211/28</code>. Der kürzere Präfixcode braucht in dieser Klasse drei Wörter zu zwei Bit und zwei zu drei Bit, zusammen 12 Bit.</span>
+      <span class="lang-copy lang-copy--en">The 7-bit field costs 980 bits. The 75 singleton classes need no extra bits, and the 30 pairs need 60 in total. The five positions in the final class rotate into one another. Equal-length suffixes add three bits each, or 15 in total. This gives <code>(980 + 60 + 15) / 140 = 211/28</code>. The shorter prefix code uses three two-bit and two three-bit suffixes in that class, totalling 12 bits.</span>
+    </p>
+  </details>
+  <p>
+    <span class="lang-copy lang-copy--de">Gezählt wurden die logischen Bits der Codewörter. Codebuch, Index und Dateirahmung liegen außerhalb dieser Rechnung. Praxismessung und unabhängige Prüfung stehen aus.</span>
+    <span class="lang-copy lang-copy--en">The counts cover logical bits in the codewords. Codebooks, indexes and file framing are outside this calculation. Practical benchmarks and independent review are pending.</span>
+  </p>
+</article>
