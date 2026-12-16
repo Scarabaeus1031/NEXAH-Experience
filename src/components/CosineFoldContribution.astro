@@ -1,0 +1,63 @@
+<article id="cosine-fold" aria-labelledby="cosine-fold-title">
+  <style is:inline>
+    #cosine-fold {
+      display: grid;
+      gap: .85rem;
+      margin-block: 1.25rem;
+      padding: clamp(1.05rem, 3.5vw, 2rem);
+      border: 1px solid var(--rule, #c9c4b8);
+      border-left: 3px solid #8a6923;
+      background: var(--surface-solid, #fffdf8);
+      scroll-margin-top: 6rem;
+    }
+    #cosine-fold :is(h3, p) { margin: 0; }
+    #cosine-fold h3 { font: 400 var(--step-3, 1.8rem)/1.1 var(--serif, Georgia, serif); }
+    #cosine-fold table { width: 100%; max-width: 32rem; border-collapse: collapse; }
+    #cosine-fold caption { padding-bottom: .35rem; text-align: left; font-weight: 650; }
+    #cosine-fold :is(th, td) { padding: .4rem .3rem; text-align: left; border-bottom: 1px solid var(--rule, #c9c4b8); }
+    #cosine-fold .cosine-fold-sources { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+    #cosine-fold code { overflow-wrap: anywhere; }
+  </style>
+  <h3 id="cosine-fold-title">
+    <span class="lang-copy lang-copy--de">Cosine Fold · Zwei Bits zurück zur Adresse</span>
+    <span class="lang-copy lang-copy--en">Cosine Fold · Two bits to recover an address</span>
+  </h3>
+  <p>
+    <span class="lang-copy lang-copy--de"><strong>Mod 77 · 77 → 24 → 77.</strong> Für jede Adresse <var>n</var> berechnen wir cos(2π<var>n</var>/7) + cos(2π<var>n</var>/11). Gleiche Summen bilden eine Klasse. So entstehen aus 77 Adressen 24 Klassen. Die Sinusvorzeichen liefern die fehlende Information für den Rückweg zu allen 77 Adressen.</span>
+    <span class="lang-copy lang-copy--en"><strong>Mod 77 · 77 → 24 → 77.</strong> For each address <var>n</var>, we compute cos(2π<var>n</var>/7) + cos(2π<var>n</var>/11). Equal sums form a class. This groups 77 addresses into 24 classes. The sine signs supply the missing information needed to recover all 77 addresses.</span>
+  </p>
+  <table>
+    <caption>
+      <span class="lang-copy lang-copy--de">Vier Adressen mit derselben Kosinussumme</span>
+      <span class="lang-copy lang-copy--en">Four addresses with the same cosine sum</span>
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col"><span class="lang-copy lang-copy--de">Adresse</span><span class="lang-copy lang-copy--en">Address</span></th>
+        <th scope="col"><span class="lang-copy lang-copy--de">Vorzeichen mod 7</span><span class="lang-copy lang-copy--en">Sign mod 7</span></th>
+        <th scope="col"><span class="lang-copy lang-copy--de">Vorzeichen mod 11</span><span class="lang-copy lang-copy--en">Sign mod 11</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">24</th><td>+</td><td>+</td></tr>
+      <tr><th scope="row">31</th><td>+</td><td>−</td></tr>
+      <tr><th scope="row">46</th><td>−</td><td>+</td></tr>
+      <tr><th scope="row">53</th><td>−</td><td>−</td></tr>
+    </tbody>
+  </table>
+  <p>
+    <span class="lang-copy lang-copy--de"><strong>Ist diese Klasse bekannt, sind genau zwei Zusatzbits nötig.</strong> Ein Bit unterscheidet nur zwei Fälle. Zwei Bits speichern je ein Vorzeichen und unterscheiden alle vier. Aus den beiden so bestimmten Resten berechnet der chinesische Restsatz die ursprüngliche Adresse. Die Kosten der Klassenkennung kommen hinzu.</span>
+    <span class="lang-copy lang-copy--en"><strong>Given this class, exactly two extra bits are required.</strong> One bit distinguishes only two cases. Two bits store one sign each and distinguish all four. The Chinese remainder theorem recovers the original address from the two resulting residues. The class identifier has its own cost.</span>
+  </p>
+  <p>
+    <span class="lang-copy lang-copy--de">Die Klasseneinteilung folgt aus dem angegebenen Literaturresultat. Das A0-Prüfskript prüft den expliziten Rückweg mit exakter Arithmetik für sechs Primzahlpaare, insgesamt 814 Adressen. Das Skript läuft ab Python 3.8 mit <code>python3 verify_cosine_fold.py</code>.</span>
+    <span class="lang-copy lang-copy--en">The classification follows from the cited result. The A0 script tests the explicit reconstruction with exact arithmetic for six prime pairs, covering 814 addresses. Run <code>python3 verify_cosine_fold.py</code> with Python 3.8 or later.</span>
+  </p>
+  <p class="cosine-fold-sources">
+    <a class="text-link" href="https://arxiv.org/pdf/2411.18874v2#page=5">Xie, Zhao &amp; Zhao · Proposition 2.5(i)</a>
+    <a class="text-link" href="/forschen/cosine-fold/verify_cosine_fold.py" download>
+      <span class="lang-copy lang-copy--de">Prüfskript herunterladen (Python)</span>
+      <span class="lang-copy lang-copy--en">Download the verification script (Python)</span>
+    </a>
+  </p>
+</article>
