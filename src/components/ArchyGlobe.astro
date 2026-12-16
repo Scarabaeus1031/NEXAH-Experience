@@ -1,0 +1,50 @@
+<div class="archy-globe">
+  <figure id="sacred-globe">
+    <svg tabindex="0" viewBox="0 6 360 320" role="img" aria-labelledby="globe-map-title" aria-describedby="archy-globe-help">
+      <title id="globe-map-title">Rödelheim</title>
+      <defs><clipPath id="globe-outline"><circle cx="180" cy="166" r="150" /></clipPath></defs>
+      <circle cx="180" cy="166" r="150" fill="#eaf3f6" stroke="#7ea7b8" />
+      <g data-globe-layers clip-path="url(#globe-outline)"></g>
+    </svg>
+    <figcaption aria-live="polite">Rödelheim</figcaption>
+  </figure>
+  <p id="archy-globe-help"><span class="lang-copy lang-copy--de">Ziehen oder mit den Pfeiltasten drehen.</span><span class="lang-copy lang-copy--en">Drag or turn with the arrow keys.</span></p>
+  <div class="archy-globe__controls">
+    <label for="globe-view"><span class="lang-copy lang-copy--de">Ansicht</span><span class="lang-copy lang-copy--en">View</span></label>
+    <select id="globe-view">
+      <option value="roedelheim" data-caption="Rödelheim">Rödelheim</option>
+      <option value="erith" data-caption="Erith">Erith</option>
+      <option value="ningaloo" data-caption="Ningaloo">Ningaloo</option>
+      <option value="thomas" data-caption="St. Thomas">St. Thomas</option>
+      <option value="opposite" data-caption="180°" disabled hidden>180°</option>
+    </select>
+    <button type="button" data-globe-turn><span class="lang-copy lang-copy--de">Gegenseite zeigen</span><span class="lang-copy lang-copy--en">Show opposite side</span></button>
+  </div>
+  <input type="checkbox" data-globe-echo hidden />
+  <span data-globe-echo-note hidden></span>
+  <small><a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://www.scarabaeus1033.net/studio/#archy-entry">Scarabæus 1033 · ARCHY</a></small>
+</div>
+<script is:inline defer src="/observatory-assets/archy/globe-data.c4dba95e3c82.js"></script>
+<script is:inline defer src="/observatory-assets/archy/globe.5016e32f0efb.js"></script>
+
+<style>
+  .archy-globe {
+    display: grid;
+    justify-items: center;
+    padding: clamp(.85rem, 2.5vw, 1.6rem);
+    background: #e5eef2;
+    color: #152b37;
+    border: 1px solid #bdcdd5;
+  }
+  figure { margin: 0; width: min(100%, 25rem); text-align: center; }
+  svg { display: block; width: 100%; height: auto; cursor: grab; touch-action: none; }
+  svg:active { cursor: grabbing; }
+  figcaption { font-weight: 650; }
+  p { margin: .25rem 0 .65rem; }
+  small { margin-top: .65rem; }
+  small a { color: inherit; }
+  .archy-globe__controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .45rem; }
+  select, button { min-height: 2.75rem; border: 1px solid #577487; border-radius: .2rem; background: #fafcfd; color: #152b37; padding: .3rem .6rem; font: inherit; }
+  button { cursor: pointer; }
+  :is(svg, select, button, a):focus-visible { outline: 2px solid #156e70; outline-offset: 3px; }
+</style>

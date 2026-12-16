@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import ArchyGlobe from "@/components/ArchyGlobe.astro";
 import { roedelheimRooms } from "@/data/roedelheim-rooms";
 ---
 
@@ -53,8 +54,21 @@ import { roedelheimRooms } from "@/data/roedelheim-rooms";
       <p class="observatory-hero__score"><span class="lang-copy lang-copy--de">Der Himmel folgt nicht nur einer Uhr.<br />Er ist eine Partitur verschachtelter Uhren.</span><span class="lang-copy lang-copy--en">The sky is not one clock.<br />It is a score of nested clocks.</span></p>
       <p class="observatory-hero__boundary"><span class="lang-copy lang-copy--de">Eine begrenzte Position. Mehrere deklarierte Ansichten. Ein expliziter Return.</span><span class="lang-copy lang-copy--en">One bounded position. Several declared views. An explicit return.</span></p>
       <a class="button observatory-hero__action" href="#observatory-instruments"><span class="lang-copy lang-copy--de">Das Observatorium betreten</span><span class="lang-copy lang-copy--en">Enter the Observatory</span> <span aria-hidden="true">↓</span></a>
+      <a class="button observatory-hero__action" href="#archy-atlas"><span class="lang-copy lang-copy--de">ARCHY‑Globus drehen</span><span class="lang-copy lang-copy--en">Turn the ARCHY globe</span> <span aria-hidden="true">↓</span></a>
     </div>
   </header>
+
+  <article id="archy-atlas" class="observatory-extension observatory-extension--archy container" aria-labelledby="archy-atlas-title">
+    <div>
+      <h2 id="archy-atlas-title"><span class="lang-copy lang-copy--de">Globus</span><span class="lang-copy lang-copy--en">Globe</span></h2>
+      <p class="observatory-extension__lead"><span class="lang-copy lang-copy--de">Drehen Sie den Globus von Rödelheim nach Erith oder St. Thomas. Der kurze Rundgang zeigt am Würfelnetz, wie derselbe Ort zwei Kartenadressen bekommt.</span><span class="lang-copy lang-copy--en">Turn the globe from Rödelheim to Erith or St. Thomas. The short tour uses a cube net to show how the same place gets two map addresses.</span></p>
+      <nav class="observatory-archy__links">
+        <a class="text-link lang-copy lang-copy--de" href="https://www.scarabaeus1033.net/studio/archy/#edge">Kurzer ARCHY-Rundgang <span aria-hidden="true">↗</span></a>
+        <a class="text-link lang-copy lang-copy--en" href="https://www.scarabaeus1033.net/studio/en/archy/#edge">Short ARCHY tour <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    <ArchyGlobe />
+  </article>
 
   <section id="observatory-instruments" class="observatory-instruments" aria-labelledby="instruments-title">
     <header class="observatory-instruments__header container">
@@ -204,6 +218,9 @@ import { roedelheimRooms } from "@/data/roedelheim-rooms";
   .observatory-extension__lead{font-size:clamp(1.15rem,2vw,1.45rem);line-height:1.45}
   .observatory-extension .button{margin-top:1.25rem}
   .observatory-extension--measurement{background:linear-gradient(135deg,rgba(66,205,226,.06),rgba(241,91,181,.05))}
+  .observatory-extension--archy { align-items: center; padding-block: clamp(2.5rem, 6vw, 5rem); scroll-margin-top: 6rem; }
+  .observatory-archy__links { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.1rem; }
+  .observatory-archy__links .button { margin:0; }
   .observatory-prediction-entry{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(18rem,.9fr);gap:clamp(2rem,7vw,8rem);margin-top:3.5rem;padding:clamp(2rem,5vw,4rem);overflow:hidden;background:#071923;color:#e8f2f4}.observatory-prediction-entry::before{position:absolute;inset:0;background:radial-gradient(circle at 17% 33%,rgba(66,205,226,.16),transparent 34%),radial-gradient(circle at 86% 70%,rgba(233,181,65,.14),transparent 30%);content:"";pointer-events:none}.observatory-prediction-entry>*{position:relative}.observatory-prediction-entry .eyebrow{color:#e9b541}.observatory-prediction-entry h3{max-width:12ch;margin:.4rem 0 0;font-family:var(--font-display);font-size:clamp(2.7rem,5.5vw,5.8rem);font-weight:500;letter-spacing:-.045em;line-height:.86}.observatory-prediction-entry p{color:#b7c9ce;line-height:1.6}.observatory-prediction-entry__lead{font-size:clamp(1.1rem,1.8vw,1.35rem)}.observatory-prediction__status{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}.observatory-prediction__status span{padding:.45rem .65rem;border:1px solid #34515b;color:#8ddced;font:700 .7rem/1 var(--font-mono);letter-spacing:.08em}.observatory-prediction-entry .button{margin-top:1.25rem;border-color:#e9b541;color:#e9b541}
   .observatory-book{display:grid;grid-template-columns:minmax(16rem,.72fr) minmax(0,1fr);gap:clamp(2.5rem,8vw,9rem);align-items:center;padding-block:clamp(5rem,9vw,9rem);border-bottom:1px solid var(--color-line)}
   .observatory-book figure{margin:0;background:#e9e1d1;box-shadow:0 1.5rem 4rem rgba(18,27,32,.14)}

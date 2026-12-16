@@ -62,25 +62,19 @@ const orientationScience = requirePublication("orientation-science");
 
   <section class="container interactive-books" id="interaktive-buecher" aria-labelledby="interactive-books-title">
     <h2 id="interactive-books-title"><span class="lang-copy lang-copy--de">Orientierung lesen und ausprobieren</span><span class="lang-copy lang-copy--en">Read and explore orientation</span></h2>
-    <div class="interactive-books__grid">
-      <article id="edition-09" aria-labelledby="edition-09-title">
-        <p class="eyebrow"><span class="lang-copy lang-copy--de">Interaktives Buch · Edition 0.9 · DE / EN</span><span class="lang-copy lang-copy--en">Interactive book · Edition 0.9 · DE / EN</span></p>
-        <h3 id="edition-09-title">The Art of Orientation</h3>
-        <p><span class="lang-copy lang-copy--de">Was verändert sich, wenn du den Blickwinkel wechselst? Erkunde das an Experimenten, Bildern und einer Ausstellung.</span><span class="lang-copy lang-copy--en">What changes when you change your viewpoint? Explore the question through experiments, images and an exhibition.</span></p>
-        <div class="interactive-books__action">
-          <span class="lang-copy lang-copy--de"><a class="button" href="/library/the-art-of-orientation/#top">Living Book öffnen</a></span>
-          <span class="lang-copy lang-copy--en"><a class="button" href="/library/the-art-of-orientation/en/#top">Open the Living Book</a></span>
-        </div>
-      </article>
-      <article id="mathfield-book" aria-labelledby="mathfield-book-title">
-        <p class="eyebrow"><span class="lang-copy lang-copy--de">Lebendes Mathematikbuch · vorwiegend Deutsch</span><span class="lang-copy lang-copy--en">Living mathematics book · mainly in German</span></p>
-        <h3 id="mathfield-book-title">MathField</h3>
-        <p><span class="lang-copy lang-copy--de">Was bleibt bei einem Ansichtswechsel erhalten? Prüfe an mathematischen Instrumenten, welche Angaben du für einen eindeutigen Rückweg brauchst.</span><span class="lang-copy lang-copy--en">What stays the same when the view changes? Use mathematical instruments to check what information makes an exact return possible.</span></p>
-        <div class="interactive-books__action">
-          <a class="button" href={withPublicRevision("/A0_MATHEMATICAL_JOINTS.html#register-cut-aperture")} data-carry-question><span class="lang-copy lang-copy--de">MathField öffnen</span><span class="lang-copy lang-copy--en">Open MathField</span></a>
-        </div>
-      </article>
-    </div>
+    <article id="edition-09" aria-labelledby="edition-09-title">
+      <h3 id="edition-09-title">The Art of Orientation</h3>
+      <p><span class="lang-copy lang-copy--de">Was ändert sich, wenn sich der Blickwinkel ändert? Das interaktive Buch geht dieser Frage mit Bildern und Experimenten nach. Eine kurze Einführung erleichtert den Einstieg, das MathField vertieft die mathematischen Beispiele.</span><span class="lang-copy lang-copy--en">What changes when the viewpoint changes? This interactive book explores the question through images and experiments. A short introduction offers a way in, and MathField goes deeper into the mathematics.</span></p>
+      <div class="interactive-books__links">
+        <span class="lang-copy lang-copy--de"><a class="button" href="/library/the-art-of-orientation/#top">Buch öffnen</a></span>
+        <span class="lang-copy lang-copy--en"><a class="button" href="/library/the-art-of-orientation/en/#top">Open the book</a></span>
+        <span id="first-orientation">
+          <a class="text-link lang-copy lang-copy--de" href="/library/a-first-orientation/" hreflang="de">Zur kurzen Einführung</a>
+          <a class="text-link lang-copy lang-copy--en" href="/library/a-first-orientation/en/" hreflang="en">Read the short introduction</a>
+        </span>
+        <a id="mathfield-book" class="text-link" href={withPublicRevision("/A0_MATHEMATICAL_JOINTS.html#register-cut-aperture")} data-carry-question>MathField</a>
+      </div>
+    </article>
     <details class="interactive-books__examples">
       <summary><span class="lang-copy lang-copy--de">Drei Beispiele aus dem MathField</span><span class="lang-copy lang-copy--en">Three MathField examples (German)</span></summary>
       <MathfieldBookFeature />
@@ -283,18 +277,14 @@ const orientationScience = requirePublication("orientation-science");
 
 <style>
   .interactive-books { margin-block: 0 var(--space-7); }
-  .interactive-books, .interactive-books article { scroll-margin-top: 6rem; }
+  .interactive-books, .interactive-books article, .interactive-books__links [id] { scroll-margin-top: 6rem; }
   .interactive-books h2 { margin: 0 0 var(--space-4); }
-  .interactive-books__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
-  .interactive-books article { display: flex; flex-direction: column; border: 1px solid var(--line); padding: clamp(1.25rem, 3vw, 2.5rem); }
-  .interactive-books h3 { margin: .25rem 0 .65rem; font-size: clamp(1.65rem, 3vw, 2.65rem); line-height: 1.12; }
-  .interactive-books__action { margin-top: auto; padding-top: var(--space-3); }
+  .interactive-books article { border: 1px solid var(--line); padding: clamp(1rem, 2.5vw, 1.8rem); }
+  .interactive-books h3 { margin: 0 0 .55rem; font-size: clamp(1.35rem, 2.5vw, 2rem); line-height: 1.15; }
+  .interactive-books article p { max-width: 62ch; }
+  .interactive-books__links { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.25rem; }
   .interactive-books__examples { margin-top: var(--space-4); }
   .interactive-books__examples summary { padding-block: .8rem; cursor: pointer; }
-
-  @media (max-width: 640px) {
-    .interactive-books__grid { grid-template-columns: 1fr; }
-  }
 
   .library-language-note {
     display: grid;
