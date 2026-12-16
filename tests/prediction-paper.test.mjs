@@ -38,17 +38,17 @@ test("keeps every admissible return and the unresolved lock visible", () => {
 test("connects the paper section and instrument in both directions", () => {
   assert.match(index, /predictionPaper\.slug/);
   assert.match(index, /href="\/forschen\/"/);
-  assert.match(research, /Paper-Section öffnen/);
+  assert.match(research, /href="\/papers\/\?lang=de"/);
   assert.match(research, /predictionPaper\.slug/);
   assert.match(lens, /\/papers\/nexah-prediction-protocol-01\//);
   assert.match(paper, /measurement-gate\/interstellar-entry-exit/);
 });
 
 test("routes the research entrances through canonical A0 science and keeps review gates distinct", () => {
-  assert.match(research, /href: "\/A0_SCIENTIFIC_POSITION_REPORT\.html#currentness-20261019"/);
+  assert.match(research, /href="\/A0_SCIENTIFIC_POSITION_REPORT\.html#currentness-20261019"/);
   assert.match(research, /href: "#forschungsbeitraege"/);
-  assert.match(research, /href: "\/A0_MATHEMATICAL_JOINTS\.html#register-cut-aperture"/);
-  assert.match(research, /href: "\/NEXAH_C_CONNECT\.html#scientific-review"/);
+  assert.match(research, /href="\/A0_MATHEMATICAL_JOINTS\.html#register-cut-aperture"/);
+  assert.match(research, /href="\/NEXAH_C_CONNECT\.html#scientific-review"/);
   assert.match(research, /PUBLIC_REVIEW · REVIEWER_PENDING/);
   assert.match(data, /METHOD_REVIEW_CANDIDATE/);
   assert.match(data, /OPEN_METHOD_REVIEW \/ REVIEWER_PENDING/);

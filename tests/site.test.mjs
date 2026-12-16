@@ -970,7 +970,7 @@ test("the Observer Lens is a source-bound instrument with three public entrances
   assert.match(bridgeStyles, /\.a0-public-embedded > \.a0-public-bridge/);
 });
 
-test("the bilingual research entrance remains mounted and its four routes are traversable", async () => {
+test("the bilingual research entrance leads from the visual example to calculation and review", async () => {
   const page = await read("src/pages/forschen/index.astro");
   const header = await read("src/components/SciencePublicHeader.astro");
   const composer = await read("scripts/compose-a0-public");
@@ -989,14 +989,16 @@ test("the bilingual research entrance remains mounted and its four routes are tr
   const highlights = await read("src/components/ResearchHighlights.astro");
   assert.match(page, /href: "#forschungsbeitraege"/);
   assert.match(highlights, /id="forschungsbeitraege"/);
-  assert.match(highlights, /href="\/papers\/\?lang=de"/);
-  assert.match(highlights, /href="\/papers\/\?lang=en"/);
+  assert.match(page, /href="\/papers\/\?lang=de"/);
+  assert.match(page, /href="\/papers\/\?lang=en"/);
+  assert.match(page, /<PrimebeneDepthCard \/>[\s\S]*<ResearchHighlights>[\s\S]*id="papers"[\s\S]*id="review"/);
+  assert.match(highlights, /id="sehen"[\s\S]*id="forschungsbeitraege"[\s\S]*<CosineFoldContribution \/>[\s\S]*<C4ResearchContribution \/>[\s\S]*<PrimePrefixWager \/>/);
   assert.match(header, /\/A0_SCIENCE\.html#contributions/);
 
   assert.doesNotMatch(composer, /cp .*A0_SCIENCE\.html.*forschen\/index\.html/);
   assert.doesNotMatch(reachability, /path === "A0_SCIENCE\.html"/);
   assert.match(page, /Was die Forschung trägt/);
-  assert.match(page, /Fünf Säulen\. Keine verborgene Gesamtformel/);
+  assert.match(page, /Family Method/);
   assert.match(page, /R2–R3 · internal/);
 });
 

@@ -23,64 +23,69 @@ const fieldStyle = `--field-x:${(x + .5) / edge * 100}%;--field-y:${(y + .5) / e
       <a class="text-link" href="/#primecube"><span class="lang-copy lang-copy--de">Primecube ansehen</span><span class="lang-copy lang-copy--en">Explore the Primecube</span></a>
     </header>
 
-    <div class="pi-bridge__instrument">
-      <div class="pi-bridge__controls" role="group" aria-labelledby="primecube-pi-choices">
-        <span class="pi-bridge__label" id="primecube-pi-choices"><span class="lang-copy lang-copy--de">Adresse wählen</span><span class="lang-copy lang-copy--en">Choose an address</span></span>
-        <div class="pi-bridge__stations">
-          {stations.map(({address, phase, deck, lift}) => (
-            <button type="button" data-pi-address={address} data-phase={phase} data-deck={deck} data-lift={lift} aria-pressed={address === start ? "true" : "false"}>
-              <strong>{address}</strong><span>Deck {deck}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div class="pi-bridge__views">
-        <div class="pi-bridge__wheel" aria-hidden="true">
-          <div class="pi-bridge__label"><span class="lang-copy lang-copy--de">Phasenrad</span><span class="lang-copy lang-copy--en">Phase wheel</span></div>
-          <div class="pi-bridge__dial" style={`--phase-angle:${first.phase * 360 / deckSize}deg`}>
-            <span class="pi-bridge__dial-zero">0</span>
-            <span class="pi-bridge__needle"></span>
-            <strong>{first.phase}</strong>
+    <div class="pi-bridge__pair">
+      <div class="pi-bridge__main">
+        <div class="pi-bridge__instrument">
+          <div class="pi-bridge__controls" role="group" aria-labelledby="primecube-pi-choices">
+            <span class="pi-bridge__label" id="primecube-pi-choices"><span class="lang-copy lang-copy--de">Adresse wählen</span><span class="lang-copy lang-copy--en">Choose an address</span></span>
+            <div class="pi-bridge__stations">
+              {stations.map(({address, phase, deck, lift}) => (
+                <button type="button" data-pi-address={address} data-phase={phase} data-deck={deck} data-lift={lift} aria-pressed={address === start ? "true" : "false"}>
+                  <strong>{address}</strong><span>Deck {deck}</span>
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-        <figure class="pi-bridge__decks" data-pi-perspective="stack">
-          <div class="pi-bridge__label" id="primecube-pi-perspective-label"><span class="lang-copy lang-copy--de">Primecube‑Decks</span><span class="lang-copy lang-copy--en">Primecube decks</span></div>
-          <div class="pi-bridge__stack" style={fieldStyle} aria-hidden="true">
-            {stations.map(({address, deck}) => (
-              <div data-pi-level={address} class:list={["pi-bridge__plane", {"is-active": address === start}]} style={`--deck:${deck}`}>
-                <span class="pi-bridge__field"></span>
+
+          <div class="pi-bridge__views">
+            <div class="pi-bridge__wheel" aria-hidden="true">
+              <div class="pi-bridge__label"><span class="lang-copy lang-copy--de">Phasenrad</span><span class="lang-copy lang-copy--en">Phase wheel</span></div>
+              <div class="pi-bridge__dial" style={`--phase-angle:${first.phase * 360 / deckSize}deg`}>
+                <span class="pi-bridge__dial-zero">0</span>
+                <span class="pi-bridge__needle"></span>
+                <strong>{first.phase}</strong>
               </div>
-            ))}
+            </div>
+            <figure class="pi-bridge__decks" data-pi-perspective="stack">
+              <div class="pi-bridge__label" id="primecube-pi-perspective-label"><span class="lang-copy lang-copy--de">Primecube‑Decks</span><span class="lang-copy lang-copy--en">Primecube decks</span></div>
+              <div class="pi-bridge__stack" style={fieldStyle} aria-hidden="true">
+                {stations.map(({address, deck}) => (
+                  <div data-pi-level={address} class:list={["pi-bridge__plane", {"is-active": address === start}]} style={`--deck:${deck}`}>
+                    <span class="pi-bridge__field"></span>
+                  </div>
+                ))}
+              </div>
+              <div class="pi-bridge__perspectives" role="group" aria-labelledby="primecube-pi-perspective-label">
+                <button type="button" data-pi-view="stack" aria-pressed="true"><span class="lang-copy lang-copy--de">Schrägansicht</span><span class="lang-copy lang-copy--en">Angled view</span></button>
+                <button type="button" data-pi-view="top" aria-pressed="false"><span class="lang-copy lang-copy--de">Draufsicht</span><span class="lang-copy lang-copy--en">Top view</span></button>
+              </div>
+              <figcaption>
+                <span class="pi-bridge__stack-copy"><span class="lang-copy lang-copy--de">Drei Decks, jeweils Feld ({x}, {y}).</span><span class="lang-copy lang-copy--en">Three decks, cell ({x}, {y}) on each.</span></span>
+                <span class="pi-bridge__top-copy"><span class="lang-copy lang-copy--de">Von oben fallen die drei Markierungen auf Feld ({x}, {y}) zusammen.</span><span class="lang-copy lang-copy--en">From above, the three markers coincide at cell ({x}, {y}).</span></span>
+              </figcaption>
+            </figure>
           </div>
-          <div class="pi-bridge__perspectives" role="group" aria-labelledby="primecube-pi-perspective-label">
-            <button type="button" data-pi-view="stack" aria-pressed="true"><span class="lang-copy lang-copy--de">Schrägansicht</span><span class="lang-copy lang-copy--en">Angled view</span></button>
-            <button type="button" data-pi-view="top" aria-pressed="false"><span class="lang-copy lang-copy--de">Draufsicht</span><span class="lang-copy lang-copy--en">Top view</span></button>
-          </div>
-          <figcaption>
-            <span class="pi-bridge__stack-copy"><span class="lang-copy lang-copy--de">Drei Decks, jeweils Feld ({x}, {y}).</span><span class="lang-copy lang-copy--en">Three decks, cell ({x}, {y}) on each.</span></span>
-            <span class="pi-bridge__top-copy"><span class="lang-copy lang-copy--de">Von oben fallen die drei Markierungen auf Feld ({x}, {y}) zusammen.</span><span class="lang-copy lang-copy--en">From above, the three markers coincide at cell ({x}, {y}).</span></span>
-          </figcaption>
-        </figure>
-      </div>
 
-      <div class="pi-bridge__footer">
-        <dl aria-live="polite" aria-atomic="true">
-          <div><dt>Phase</dt><dd data-pi-out="phase">{first.phase}</dd></div>
-          <div><dt>Deck</dt><dd data-pi-out="deck">{first.deck}</dd></div>
-          <div><dt>Lift</dt><dd data-pi-out="lift">{first.lift}°</dd></div>
-        </dl>
-        <button class="pi-bridge__reset" type="button" data-pi-reset><span class="lang-copy lang-copy--de">↶ Zurück zu 113</span><span class="lang-copy lang-copy--en">↶ Return to 113</span></button>
+          <div class="pi-bridge__footer">
+            <dl aria-live="polite" aria-atomic="true">
+              <div><dt>Phase</dt><dd data-pi-out="phase">{first.phase}</dd></div>
+              <div><dt>Deck</dt><dd data-pi-out="deck">{first.deck}</dd></div>
+              <div><dt>Lift</dt><dd data-pi-out="lift">{first.lift}°</dd></div>
+            </dl>
+            <button class="pi-bridge__reset" type="button" data-pi-reset><span class="lang-copy lang-copy--de">↶ Zurück zu 113</span><span class="lang-copy lang-copy--en">↶ Return to 113</span></button>
+          </div>
+        </div>
+        <details class="pi-bridge__proof">
+          <summary><span class="lang-copy lang-copy--de">Beweis für den Phasenschluss</span><span class="lang-copy lang-copy--en">Proof of phase closure</span></summary>
+          <div class="pi-bridge__proof-body">
+            <p><span class="lang-copy lang-copy--de">Die Phase einer Adresse <var>n</var> ist ihr Rest <code>(n − 1) mod 121</code>. Zwei Adressen haben genau dann dieselbe Phase, wenn ihre Differenz ein Vielfaches von 121 ist.</span><span class="lang-copy lang-copy--en">The phase of an address <var>n</var> is the remainder <code>(n − 1) mod 121</code>. Two addresses have the same phase exactly when their difference is a multiple of 121.</span></p>
+            <p><code>113 − 1 = 112</code><br /><code>234 − 113 = 355 − 234 = 121</code></p>
+            <p><span class="lang-copy lang-copy--de">Damit bleibt Phase 112 auf Deck 0, 1 und 2 erhalten. Der Bruch <code>355/113</code> nähert π an. Der Phasenschluss im deklarierten Raster ist exakt.</span><span class="lang-copy lang-copy--en">Phase 112 is therefore preserved on decks 0, 1 and 2. The fraction <code>355/113</code> approximates π. Phase closure is exact in the declared grid.</span></p>
+          </div>
+        </details>
       </div>
+      <slot name="comparison" />
     </div>
-    <details class="pi-bridge__proof">
-      <summary><span class="lang-copy lang-copy--de">Beweis für den Phasenschluss</span><span class="lang-copy lang-copy--en">Proof of phase closure</span></summary>
-      <div class="pi-bridge__proof-body">
-        <p><span class="lang-copy lang-copy--de">Die Phase einer Adresse <var>n</var> ist ihr Rest <code>(n − 1) mod 121</code>. Zwei Adressen haben genau dann dieselbe Phase, wenn ihre Differenz ein Vielfaches von 121 ist.</span><span class="lang-copy lang-copy--en">The phase of an address <var>n</var> is the remainder <code>(n − 1) mod 121</code>. Two addresses have the same phase exactly when their difference is a multiple of 121.</span></p>
-        <p><code>113 − 1 = 112</code><br /><code>234 − 113 = 355 − 234 = 121</code></p>
-        <p><span class="lang-copy lang-copy--de">Damit bleibt Phase 112 auf Deck 0, 1 und 2 erhalten. Der Bruch <code>355/113</code> nähert π an. Der Phasenschluss im deklarierten Raster ist exakt.</span><span class="lang-copy lang-copy--en">Phase 112 is therefore preserved on decks 0, 1 and 2. The fraction <code>355/113</code> approximates π. Phase closure is exact in the declared grid.</span></p>
-      </div>
-    </details>
   </div>
 </section>
 
@@ -120,6 +125,10 @@ const fieldStyle = `--field-x:${(x + .5) / edge * 100}%;--field-y:${(y + .5) / e
   .pi-bridge__head p { margin: 0; max-width: 46rem; }
   .pi-bridge__head p:not(.eyebrow) { color: var(--ink-soft); }
   .pi-bridge__head .eyebrow { color: #80621f; }
+  .pi-bridge__pair { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.25rem; align-items: start; }
+  @media (max-width: 860px) {
+    .pi-bridge__pair { grid-template-columns: minmax(0, 1fr); }
+  }
   .pi-bridge__instrument { background: var(--night); color: #edf4f2; border: 1px solid var(--night-line); }
   .pi-bridge__controls, .pi-bridge__footer { padding: clamp(.85rem, 2.4vw, 1.6rem); }
   .pi-bridge__label { color: #afc8cf; font: 700 .69rem/1.3 var(--pi-mono); letter-spacing: .1em; text-transform: uppercase; }
