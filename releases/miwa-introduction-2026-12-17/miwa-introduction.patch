@@ -1,0 +1,189 @@
+MIWA · Zweisprachiger Einstieg · 17. Dezember 2026
+
+Lokaler A0-Kandidat für den bestehenden Instrumentpfad. Der Patch ergänzt
+die Selbstbeschreibung, drei Fähigkeiten, den Sco–Cen-Einstieg und
+„Über MIWA & Kontakt“. Er verwendet die geprüfte öffentliche Paaransicht
+als Ausgangsstand. Instrument- und Katalogdaten bleiben erhalten.
+
+Ausgangsstand:
+  output/miwa-sco-cen-two-pairs-public-candidate-2026-12-15/files/
+Den Patch in einer Kopie dieses Verzeichnisses anwenden:
+  git apply --no-index /absoluter/pfad/zu/miwa-introduction.patch
+
+SHA-256 von observatory-rooms/miwa-aperture-andromeda/index.html
+  Ausgangsstand: d843dab2bd1a2483bf35d43faef31f44bbcb797f51050071618cafd82479962e
+  A0-Kandidat:   e75ba4549e5c7924106f03399ee04dbffbd88ea6655064419557d71d85e8ea3b
+
+--- a/observatory-rooms/miwa-aperture-andromeda/index.html
++++ b/observatory-rooms/miwa-aperture-andromeda/index.html
+@@ -155,8 +155,71 @@
+     .action{display:block}
+     .figure-block{display:block}
+     .miwa-reading-guide{position:relative;inset:auto;overflow:visible}
+-    body[data-miwa-reading] :is(.miwa-stage,#miwaWorkspace,.orbit-shortcuts){display:none}
++    body[data-miwa-reading] :is(.miwa-stage,#miwaWorkspace,.orbit-shortcuts,#miwaEntry){display:none}
++    .miwa-entry {
++      margin-block: 10px;
++      padding: clamp(18px, 2.8vw, 36px);
++      border: 1px solid var(--line);
++      border-radius: 8px;
++      background: linear-gradient(125deg, #10243a, #081421 65%);
++    }
++    .miwa-entry-head {
++      display: flex;
++      flex-wrap: wrap;
++      align-items: flex-start;
++      justify-content: space-between;
++      gap: 12px 24px;
++    }
++    .miwa-entry h2 {
++      margin: 0 0 8px;
++      font-size: clamp(1.45rem, 3vw, 2.45rem);
++      line-height: 1.12;
++    }
++    .miwa-entry-lead { max-width: 76ch; }
++    .miwa-entry span[lang="en"] { display: none; }
++    .miwa-entry[data-language="en"] span[lang="de"] { display: none; }
++    .miwa-entry[data-language="en"] span[lang="en"] { display: revert; }
++    .miwa-entry-actions {
++      display: flex;
++      flex-wrap: wrap;
++      align-items: center;
++      gap: 10px 18px;
++      margin: 16px 0;
++    }
++    .miwa-entry a { color: #a6e9f2; text-underline-offset: .2em; }
++    .miwa-entry .miwa-entry-primary {
++      display: inline-flex;
++      min-height: 44px;
++      align-items: center;
++      padding: 6px 13px;
++      border-radius: 6px;
++      background: #a6e9f2;
++      color: #091724;
++      font-weight: 750;
++      text-decoration: none;
++    }
++    .miwa-capabilities {
++      display: grid;
++      grid-template-columns: repeat(3, minmax(0, 1fr));
++      gap: 10px;
++      margin: 0;
++      padding: 0;
++      list-style: none;
++    }
++    .miwa-capabilities li {
++      padding: 11px 12px;
++      border: 1px solid #2a4663;
++      border-radius: 6px;
++      background: #071422;
++    }
++    .miwa-capabilities h3 { margin: 0 0 4px; font-size: .95rem; }
++    .miwa-capabilities p, .miwa-about p { font-size: .875rem; }
++    .miwa-about { margin-top: 12px; }
++    .miwa-about summary { cursor: pointer; color: #a6e9f2; font-weight: 700; }
++    .miwa-about p { margin-top: 8px; max-width: 76ch; }
++    .miwa-entry :focus-visible { outline: 2px solid #a6e9f2; outline-offset: 3px; }
+     @media(max-width:720px){
++      .miwa-capabilities { grid-template-columns: minmax(0, 1fr); }
+       .instrument-top{display:flex;gap:8px}
+       .instrument-top h1{font-size:16px}
+       .instrument-top h1 span,.instrument-top p{display:none}
+@@ -176,8 +239,7 @@
+ <body>
+   <header class="panel instrument-top">
+     <div>
+-      <h1>MIWA · Interaktives Instrument<span> für astronomische Bezugsrahmen</span></h1>
+-      <p>Wähle ein Sternfeld oder eine Bahnansicht. Der Datenrecord trennt Quelle, Berechnung und Darstellung.</p>
++      <h1>MIWA <span>· Milky Way · Pineal Aperture · Andromeda</span></h1>
+     <div class="instrument-actions">
+       <div class="miwa-view-switch" role="group" aria-label="MIWA-Ansicht">
+         <button type="button" id="miwaInstrumentView" aria-pressed="true">Instrument</button>
+@@ -194,6 +256,39 @@
+       <a href="#scoCenSources">Sco–Cen</a>
+     </nav>
+   </header>
++  <section id="miwaEntry" class="miwa-entry" aria-labelledby="miwaEntryTitle">
++    <div class="miwa-entry-head">
++      <h2 id="miwaEntryTitle"><span lang="de">Nah am Himmel. Wie nah im Raum?</span><span lang="en">Close in the sky. How close in space?</span></h2>
++      <div class="miwa-view-switch" role="group" aria-label="Sprache der Einführung / Introduction language">
++        <button type="button" data-entry-language="de" lang="de" aria-label="Deutsch" aria-pressed="true">DE</button>
++        <button type="button" data-entry-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
++      </div>
++    </div>
++    <p class="miwa-entry-lead"><span lang="de">MIWA ist das interaktive Instrument des Rödelheim Observatory für astronomische Bezugsrahmen. Es zeigt, wie dieselben Sterne vom lokalen Horizont aus erscheinen und wie weit sie im Raum geschätzt auseinanderliegen. Die Gaia-Quellen-IDs bleiben beim Ansichtswechsel erhalten.</span><span lang="en">MIWA is the Rödelheim Observatory’s interactive instrument for astronomical reference frames. It shows how the same stars appear from a local horizon and how far apart they are estimated to be in space. Gaia source IDs carry across the two views.</span></p>
++    <div class="miwa-entry-actions">
++      <a class="miwa-entry-primary" href="#scoCenSources" data-miwa-guide-jump><span lang="de">Sco–Cen ausprobieren</span><span lang="en">Try Sco–Cen</span></a>
++      <a href="#distanceThreads-m31" data-miwa-guide-jump><span lang="de">M31-Feld öffnen</span><span lang="en">Open the M31 field</span></a>
++    </div>
++    <ul class="miwa-capabilities">
++      <li>
++        <h3><span lang="de">Himmel und Raum vergleichen</span><span lang="en">Compare sky and space</span></h3>
++        <p><span lang="de">Ein Gaia-Stern im Vordergrund und die Andromedagalaxie liegen in ähnlicher Blickrichtung, aber in sehr unterschiedlicher Tiefe.</span><span lang="en">A foreground Gaia star and the Andromeda Galaxy lie in much the same direction at very different distances.</span></p>
++      </li>
++      <li>
++        <h3><span lang="de">Gaia DR3 und DR4 vergleichen</span><span lang="en">Compare Gaia DR3 and DR4</span></h3>
++        <p><span lang="de">Wechsle bei A–B und C–D von der Himmelsprojektion zur Raumansicht. Vergleiche die geschätzten Paarabstände, Unsicherheitsintervalle und Katalogdaten.</span><span lang="en">Switch A–B and C–D from the sky projection to the space view. Compare the estimated pair separations, uncertainty intervals and catalogue inputs.</span></p>
++      </li>
++      <li>
++        <h3><span lang="de">Zur Beobachtung zurückkehren</span><span lang="en">Return to the observation</span></h3>
++        <p><span lang="de">Im geführten ARCHY-Rundweg kehrst du von MIWA zum lokalen Horizont mit derselben Modellzeit zurück.</span><span lang="en">On the guided ARCHY tour, you return from MIWA to the local horizon at the same model time.</span></p>
++      </li>
++    </ul>
++    <details class="miwa-about" id="miwaAbout">
++      <summary><span lang="de">Über MIWA &amp; Kontakt</span><span lang="en">About MIWA &amp; contact</span></summary>
++      <p><span lang="de">Ausgangspunkt ist der Blick vom Rödelheimer Horizont. MIWA ergänzt ihn um räumliche Schätzungen. Bei Sco–Cen hängen die Intervalle von den Gaia-Katalogdaten und dem verwendeten Unsicherheitsmodell ab.</span><span lang="en">MIWA starts with the view from the Rödelheim horizon and adds estimates of distance in space. For Sco–Cen, the intervals depend on the Gaia catalogue inputs and the uncertainty model.</span></p>
++      <p><a href="/A0_NEXAH_FAMILY_METHOD_WHITE_PAPER.html#sco-cen-ab-methodenprobe"><span lang="de">Methode und Eingaben in Paper E</span><span lang="en">Method and inputs in Paper E</span></a> · <a href="/contact/?lang=de" data-miwa-contact><span lang="de">NEXAH-Kontakt für Fragen und Rückmeldungen</span><span lang="en">Contact NEXAH with questions and feedback</span></a></p>
++    </details>
++  </section>
+   <section class="miwa-stage" aria-label="Sternansicht">
+   <canvas id="field" aria-label="Interaktives Diagramm von Milky Way und Andromeda mit zentraler Pineal Aperture"></canvas>
+   <div class="caption" id="caption">2 Träger · 1 Beobachterapertur · keine physische Kopplungsbehauptung</div>
+@@ -686,7 +781,26 @@
+     if(link&&link.hash===location.hash){event.preventDefault();applyFrameHash();showScoCenLink();}
+   });
+   const instrumentView=$('miwaInstrumentView'),guideView=$('miwaGuideView'),guide=$('miwaReadingGuide');
+-  const instrumentRegions=document.querySelectorAll('.miwa-stage,#miwaWorkspace,.orbit-shortcuts');
++  const entry = $('miwaEntry');
++  const entryLanguageButtons = entry.querySelectorAll('[data-entry-language]');
++  const entryContact = entry.querySelector('[data-miwa-contact]');
++  function setEntryLanguage(language) {
++    entry.dataset.language = language === 'en' ? 'en' : 'de';
++    entryContact.href = `/contact/?lang=${entry.dataset.language}`;
++    for (const button of entryLanguageButtons) {
++      button.setAttribute('aria-pressed', String(button.dataset.entryLanguage === entry.dataset.language));
++    }
++  }
++  setEntryLanguage(new URLSearchParams(location.search).get('lang'));
++  for (const button of entryLanguageButtons) {
++    button.addEventListener('click', () => {
++      setEntryLanguage(button.dataset.entryLanguage);
++      const url = new URL(location.href);
++      url.searchParams.set('lang', entry.dataset.language);
++      history.replaceState(history.state, '', url);
++    });
++  }
++  const instrumentRegions=document.querySelectorAll('.miwa-stage,#miwaWorkspace,.orbit-shortcuts,#miwaEntry');
+   function setReadingGuide(open){
+     if(open===!guide.hidden)return;
+     if(open){
+@@ -724,7 +838,7 @@
+   guideView.addEventListener('click',()=>setReadingGuide(true));
+   instrumentView.addEventListener('click',()=>setReadingGuide(false));
+   guide.addEventListener('keydown',event=>{if(event.key==='Escape')setReadingGuide(false)});
+-  guide.addEventListener('click',event=>{
++  function jumpToInstrument(event) {
+     const link=event.target.closest('a[data-miwa-guide-jump]');
+     if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+     event.preventDefault();
+@@ -734,7 +848,9 @@
+     if(link.hash==='#scoCenSources')showScoCenLink('sky');
+     const target=link.hash===m31ThreadsHash?orbitShortcuts:$(link.hash.slice(1));
+     (target.querySelector('summary,select,a[aria-current="location"]')||target).focus({preventScroll:true});
+-  });
++  }
++  guide.addEventListener('click', jumpToInstrument);
++  entry.addEventListener('click', jumpToInstrument);
+   addEventListener('hashchange',applyFrameHash);
+   requestAnimationFrame(draw);
+   $('frameModes').addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;setFrameMode(button.dataset.frame);if(button.dataset.frame==='threads')history.replaceState(null,'','#distanceThreads')});
